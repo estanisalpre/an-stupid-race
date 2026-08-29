@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicle/VehicleCamera.gd" id="1"]
+
+[node name="VehicleCamera" type="Camera3D"]
+script = ExtResource("1")
+follow_distance = 6.0
+follow_height = 2.5
+follow_speed = 6.0
+look_ahead = 2.0
