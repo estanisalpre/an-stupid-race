@@ -1,0 +1,35 @@
+# Godot 4+ editor cache (regenerated automatically on import, never hand-edited)
+.godot/
+
+# Per-asset .import files ARE meant to be committed in Godot 4 (they store
+# stable UIDs/import settings) — do NOT ignore *.import.
+
+# Exported game builds
+builds/
+export/
+*.pck
+*.exe
+*.x86_64
+*.dmg
+*.app
+*.apk
+*.aab
+
+# Crash/debug dumps
+mono_crash.*.json
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs and temp files
+*.log
+*.tmp
+*~
