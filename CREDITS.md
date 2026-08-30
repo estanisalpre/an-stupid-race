@@ -75,7 +75,21 @@
 68. Pallet Truck by KolosStudios [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/snDq7v3GRO)
 69. Toolbox by Poly by Google [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/6tNIeYHCQ0-)
 70. Toolbox by Jesus Navas Aller [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/bNqhcgTSc_E)
-71. 
+71. Cobweb by Quaternius (https://poly.pizza/m/EHYNWew6JK)
+72. Headphones And iPod by Nick Slough [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/mJZqHSi7Ty)
+73. ASW Lights w/ speaker by TRASH - TANUKI [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/1JR6N1uyJlq)
+74. Cash Stack by J-Toastie [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/aLp0P2nXJ2)
+75. Open Backpack by Emmett “TawpShelf” Baber [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/26m92LMKK4e)
+76. Clock by jeremy [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/31XZ7p2-c1q)
+77. books by Tiff Eidmann [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/fkPRnm8iSXI)
+78. Wall Art 01 by Jarlan Perez [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/4fp3RoBPZCy)
+79. Phone by jeremy [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/8F1Of9426Ue)
+80. Black/Grey Dual Subwoofer by Evol-Love [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/4LdzRBb5YCP)
+81. Cigar butt by Poly by Google [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/5Q0XzYoSD1X)
+82. Crushed Soda Can by Thermo_DynAmics [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/F9RZE7EnWl)
+83. arduino by Mauricio Martínez González [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/fWRtJe-ZHR6)
+84. 
+
 
 # SOUNDS AND MUSIC
 1. AUTO REPAIR BACKGROUND SOUND EFFECTS - https://www.youtube.com/watch?v=eNrIr6PcFtM 

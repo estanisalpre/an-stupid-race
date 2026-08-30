@@ -1,8 +1,10 @@
 class_name VehicleSuspensionController
 extends Node
-## Lets the player raise/lower ride height live while driving (see
-## DebugHUD's suspension buttons) — mainly to clear obstacles like the
-## track's speed bumps. How far you can raise it is capped by the
+## Applies the ride-height offset the player chose once in the Garage
+## workshop (see Garage.gd's ride-height control and VehicleBuilder.gd,
+## which seeds `offset` before the race and locks it in — no live in-race
+## control anymore) — mainly to clear obstacles like the track's speed
+## bumps. How far it can be raised is capped by the
 ## SMALLEST wheel currently mounted (PartDefinition.max_ride_height_boost)
 ## — small wheels can't lift the chassis at all, big wheels can lift it a
 ## bit more.

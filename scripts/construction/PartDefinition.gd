@@ -75,9 +75,10 @@ extends Resource
 @export var wheel_footprint: Vector2 = Vector2(6.0, 3.6)
 
 ## Only meaningful for category == "wheels": how much (meters) the player
-## can raise ride height with this wheel mounted (see
-## VehicleSuspensionController and DebugHUD's suspension buttons) — 0.0
-## means this wheel can't lift the chassis at all. A flat per-part number
+## can raise ride height with this wheel mounted, chosen once in the Garage
+## workshop and locked in for the race (see VehicleSuspensionController and
+## Garage.gd's ride-height control) — 0.0 means this wheel can't lift the
+## chassis at all. A flat per-part number
 ## rather than a formula off wheel size, so it's easy to hand-tune. When a
 ## vehicle has wheels of different sizes on different corners, the
 ## smallest wheel's value is what limits the whole car.

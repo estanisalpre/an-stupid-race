@@ -40,6 +40,12 @@ const WHEEL_PLACEMENT_TRANSPARENCY := 0.8
 const ROTATE_SPEED := deg_to_rad(90.0)
 const HEIGHT_SPEED := 1.0
 
+## Same step as VehicleSuspensionController.STEP — kept as its own constant
+## here rather than referencing that class, since this is a one-off Garage
+## control (set once, then locked for the race) and not worth a cross-file
+## dependency for a single shared number.
+const RIDE_HEIGHT_STEP := 0.01
+
 const WHEEL_ROLES: Array[String] = ["FRONT_LEFT", "FRONT_RIGHT", "REAR_LEFT", "REAR_RIGHT"]
 
 ## base first (it defines the placeholder everything else drops onto), then
@@ -86,6 +92,15 @@ var _new_part_part: PartDefinition = null
 var _drag_rotation_y := 0.0
 var _drag_height_offset := 0.0
 
+## Ride height chosen in the Garage, carried into VehicleBuilder.build() and
+## locked for the race (see VehicleSuspensionController — this replaces the
+## old in-race +/- HUD control). Only adjustable once all 4 wheels are
+## placed, since the cap depends on which wheels got mounted.
+var _ride_height_offset := 0.0
+var _ride_height_max := 0.0
+var _ride_height_row: HBoxContainer = null
+var _ride_height_value_label: Label = null
+
 var _valid_material: StandardMaterial3D
 var _invalid_material: StandardMaterial3D
 
@@ -103,6 +118,7 @@ func _ready() -> void:
 
 	_valid_material = _make_tint_material(GHOST_VALID_COLOR)
 	_invalid_material = _make_tint_material(GHOST_INVALID_COLOR)
+	_build_ride_height_control()
 
 	if _container == null:
 		_prompt.text = "NO CONTAINER SELECTED."
@@ -125,6 +141,76 @@ func _show_base_options() -> void:
 		button.text = part.display_name
 		button.pressed.connect(_on_base_chosen.bind(part))
 		_options_row.add_child(button)
+
+## Built in code, the same way _show_base_options() builds its Button.new()s
+## — this is a debug-adjacent utility control, not worth hand-editing
+## Garage.tscn's node tree for. Hidden until all 4 wheel roles are placed
+## (see _update_ride_height_control), since the cap depends on which wheels
+## end up mounted.
+func _build_ride_height_control() -> void:
+	_ride_height_row = HBoxContainer.new()
+	_ride_height_row.name = "RideHeightRow"
+	_ride_height_row.visible = false
+	_ride_height_row.anchor_left = 1.0
+	_ride_height_row.anchor_top = 1.0
+	_ride_height_row.anchor_right = 1.0
+	_ride_height_row.anchor_bottom = 1.0
+	_ride_height_row.offset_left = -320.0
+	_ride_height_row.offset_top = -108.0
+	_ride_height_row.offset_right = -22.0
+	_ride_height_row.offset_bottom = -68.0
+	_ride_height_row.add_theme_constant_override("separation", 10)
+	add_child(_ride_height_row)
+
+	var caption := Label.new()
+	caption.text = "RIDE HEIGHT"
+	_ride_height_row.add_child(caption)
+
+	var minus_button := Button.new()
+	minus_button.text = "-"
+	minus_button.custom_minimum_size = Vector2(36, 36)
+	minus_button.pressed.connect(_on_ride_height_minus_pressed)
+	_ride_height_row.add_child(minus_button)
+
+	_ride_height_value_label = Label.new()
+	_ride_height_value_label.custom_minimum_size = Vector2(110, 0)
+	_ride_height_value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_ride_height_row.add_child(_ride_height_value_label)
+
+	var plus_button := Button.new()
+	plus_button.text = "+"
+	plus_button.custom_minimum_size = Vector2(36, 36)
+	plus_button.pressed.connect(_on_ride_height_plus_pressed)
+	_ride_height_row.add_child(plus_button)
+
+func _on_ride_height_minus_pressed() -> void:
+	_ride_height_offset = clampf(_ride_height_offset - RIDE_HEIGHT_STEP, 0.0, _ride_height_max)
+	_vehicle_anchor.position.y = _ride_height_offset
+	_refresh_ride_height_label()
+
+func _on_ride_height_plus_pressed() -> void:
+	_ride_height_offset = clampf(_ride_height_offset + RIDE_HEIGHT_STEP, 0.0, _ride_height_max)
+	_vehicle_anchor.position.y = _ride_height_offset
+	_refresh_ride_height_label()
+
+func _refresh_ride_height_label() -> void:
+	_ride_height_value_label.text = "%.2fm / %.2fm" % [_ride_height_offset, _ride_height_max]
+
+## Only visible once all 4 wheel roles are placed — the cap (the smallest
+## mounted wheel's max_ride_height_boost) isn't meaningful before then.
+func _update_ride_height_control() -> void:
+	var min_boost := INF
+	for role in WHEEL_ROLES:
+		var entry: Dictionary = _placed.get("wheel:%s" % role, {})
+		if entry.is_empty():
+			_ride_height_row.visible = false
+			return
+		var wheel_part: PartDefinition = entry["part"]
+		min_boost = minf(min_boost, wheel_part.max_ride_height_boost)
+
+	_ride_height_max = min_boost
+	_ride_height_row.visible = true
+	_refresh_ride_height_label()
 
 func _on_base_chosen(part: PartDefinition) -> void:
 	for child in _options_row.get_children():
@@ -179,7 +265,7 @@ func _add_forward_arrow(base_part: PartDefinition) -> void:
 
 	var arrow := MeshInstance3D.new()
 	arrow.mesh = surface.commit()
-	arrow.position = Vector3(0, base_part.base_surface_height + 0.02, 0)
+	arrow.position = Vector3(0, base_part.base_ride_height + base_part.base_surface_height + 0.02, 0)
 	_vehicle_root.add_child(arrow)
 
 func _on_next_pressed() -> void:
@@ -211,7 +297,7 @@ func _start_freeform() -> void:
 	_update_finish_button()
 
 func _finish_build() -> void:
-	var selections: Dictionary = {"base": _base_part}
+	var selections: Dictionary = {"base": _base_part, "ride_height_offset": _ride_height_offset}
 	var wheel_data: Dictionary = {}
 
 	for id in _placed:
@@ -502,7 +588,7 @@ func _project_to_base(screen_pos: Vector2, rest_height: float):
 func _rest_height_for(category: String, part: PartDefinition) -> float:
 	if category == "wheels":
 		return 0.0
-	return maxf(_base_part.base_surface_height, part.ground_clearance)
+	return maxf(_base_part.base_ride_height + _base_part.base_surface_height, part.ground_clearance)
 
 func _wheel_role_for(local_pos: Vector3) -> String:
 	## Vehicle forward is local -Z (Godot's usual convention, and gevp's own
@@ -539,7 +625,7 @@ func _check_placement(category: String, part: PartDefinition, local_pos: Vector3
 	if category == "wheels":
 		if local_pos.y > 0.0:
 			return false
-	elif local_pos.y < part.ground_clearance:
+	elif local_pos.y < maxf(_base_part.base_ride_height + _base_part.base_surface_height, part.ground_clearance):
 		return false
 
 	var footprint: Vector2 = _base_part.wheel_footprint if category == "wheels" else _base_part.base_footprint
@@ -584,6 +670,7 @@ func _commit_placement(category: String, part: PartDefinition, instance: Node3D,
 		_remove_chips_for_category(category)
 
 	_update_finish_button()
+	_update_ride_height_control()
 
 ## Non-wheel categories only ever have one active placement, so once it's
 ## filled the alternative options for that category (and the one just used)

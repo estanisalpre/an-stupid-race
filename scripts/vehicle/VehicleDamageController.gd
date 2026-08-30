@@ -1,9 +1,11 @@
 class_name VehicleDamageController
 extends Node
 ## Watches the vehicle's own velocity for a sudden, hard deceleration (an
-## impact) and, when one is severe enough, rolls each still-attached part
-## against its own PartDefinition.durability to decide whether THIS hit
-## knocks it loose. A part that breaks free stops being a rigidly-attached
+## impact) and, when one is severe enough, chips away at each still-attached
+## part's own health (see BreakablePart.health) in proportion to the hit's
+## severity against that part's PartDefinition.durability — health hitting
+## 0.0 is what actually knocks it loose, not a single per-hit dice roll.
+## A part that breaks free stops being a rigidly-attached
 ## visual and becomes its own independent RigidBody3D that tumbles away
 ## with velocity inherited from the exact point on the vehicle it was
 ## attached to (plus a bit of random kick for extra chaos) — arcade-style
@@ -29,7 +31,13 @@ signal part_detached(category: String)
 const BREAK_VELOCITY_THRESHOLD := 6.0 ## m/s of sudden delta-v to count as a hit at all
 const BREAK_SEVERITY_DIVISOR := 10.0 ## how much harder than the threshold before a durability-1.0 part is a guaranteed pop
 const RANDOM_KICK_STRENGTH := 3.0
-const DEBRIS_LIFETIME := 20.0 ## seconds before flung-off debris just quietly despawns
+## Angular kick is intentionally modest: enough for a bit of chaotic tumble
+## on impact, not so much that — combined with DEBRIS_ANGULAR_DAMP — it
+## takes forever to visibly settle down and read as spinning in slow motion
+## indefinitely instead of coming to rest like a normal fallen object.
+const RANDOM_ANGULAR_KICK_STRENGTH := 2.5
+const DEBRIS_LINEAR_DAMP := 0.3
+const DEBRIS_ANGULAR_DAMP := 3.0
 
 class BreakablePart:
 	var node: Node3D
@@ -38,6 +46,7 @@ class BreakablePart:
 	var collision_radius: float
 	var wheel: Wheel ## null unless this entry is a wheel's visual
 	var attached := true
+	var health := 1.0 ## 0.0-1.0, depletes per hit; 0.0 triggers detach
 
 var vehicle: RigidBody3D
 var debris_root: Node
@@ -79,11 +88,25 @@ func _physics_process(_delta: float) -> void:
 		return
 
 	var severity := (delta_v - BREAK_VELOCITY_THRESHOLD) / BREAK_SEVERITY_DIVISOR
+	apply_impact_damage(severity)
+
+## Shared by the generic per-frame delta-v hit detection above AND by
+## VehicleLandingBounceController — that one measures raw pre-impact fall
+## speed directly instead of frame-to-frame velocity delta, since gevp's own
+## suspension is specifically designed to spread a landing's impact across
+## several frames (that's the whole point of a spring), which means a hard
+## vertical landing can easily never produce a single-frame delta_v spike
+## big enough to trip the check above no matter how high the fall was.
+func apply_impact_damage(severity: float) -> void:
 	for entry in _parts:
 		if not entry.attached:
 			continue
-		var break_chance: float = severity / maxf(entry.part.durability, 0.1)
-		if randf() < break_chance:
+		## randf_range keeps some arcade chaos in it — two identical hits
+		## don't drain the exact same amount — without going back to a
+		## single all-or-nothing roll per hit.
+		var damage_amount: float = (severity / maxf(entry.part.durability, 0.1)) * randf_range(0.7, 1.3)
+		entry.health = maxf(entry.health - damage_amount, 0.0)
+		if entry.health <= 0.0:
 			_detach(entry)
 
 func _detach(entry: BreakablePart) -> void:
@@ -109,8 +132,15 @@ func _detach(entry: BreakablePart) -> void:
 	debris.global_transform = world_transform
 	debris.linear_velocity = point_velocity + kick
 	debris.angular_velocity = vehicle.angular_velocity + Vector3(
-		randf_range(-5.0, 5.0), randf_range(-5.0, 5.0), randf_range(-5.0, 5.0)
-	)
+		randf_range(-1.0, 1.0), randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)
+	) * RANDOM_ANGULAR_KICK_STRENGTH
+	## Without damping, a smooth sphere collider has almost nothing to push
+	## back against pure spin, so it would keep visibly rotating for a very
+	## long time after landing instead of settling like a dropped object —
+	## this (plus Godot's own default sleep-on-rest behavior) is what
+	## actually brings it to a stop.
+	debris.linear_damp = DEBRIS_LINEAR_DAMP
+	debris.angular_damp = DEBRIS_ANGULAR_DAMP
 	debris.add_child(visual)
 
 	var collision := CollisionShape3D.new()
@@ -119,7 +149,26 @@ func _detach(entry: BreakablePart) -> void:
 	collision.shape = shape
 	debris.add_child(collision)
 
+	## Permanent: stays wherever it comes to rest for the rest of the race,
+	## it's not despawned on a timer anymore.
 	debris_root.add_child(debris)
-	get_tree().create_timer(DEBRIS_LIFETIME).timeout.connect(debris.queue_free)
 
 	part_detached.emit(entry.category)
+
+## One entry per registered part (wheels included, base excluded — the
+## chassis itself can't take damage). `label` disambiguates the 4 wheel
+## entries (all category "wheels") using the Wheel node's own name, which
+## VehicleBuilder already sets to the corner role (FRONT_LEFT, etc.). Polled
+## directly by DebugHUD each frame, same pattern it already uses for speed —
+## no signal needed just to read a snapshot of current state.
+func get_health_snapshot() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for entry in _parts:
+		var label := entry.part.display_name
+		if entry.wheel != null:
+			label = "%s (%s)" % [label, entry.wheel.name]
+		result.append({
+			"category": entry.category, "label": label,
+			"health": entry.health, "attached": entry.attached,
+		})
+	return result

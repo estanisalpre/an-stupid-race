@@ -94,6 +94,16 @@ static func build(selections: Dictionary) -> Node3D:
 	suspension.setup(vehicle)
 	vehicle.add_child(suspension)
 
+	var parts_float := VehiclePartsFloatController.new()
+	parts_float.name = "PartsFloatController"
+	parts_float.setup(vehicle)
+	vehicle.add_child(parts_float)
+
+	var landing_bounce := VehicleLandingBounceController.new()
+	landing_bounce.name = "LandingBounceController"
+	landing_bounce.setup(vehicle, damage)
+	vehicle.add_child(landing_bounce)
+
 	var wheel_data: Dictionary = selections.get("wheels", {})
 	for role in WHEEL_ROLE_TO_EXPORT:
 		var entry: Dictionary = wheel_data.get(role, {})
@@ -101,8 +111,16 @@ static func build(selections: Dictionary) -> Node3D:
 		if wheel_part != null:
 			_build_wheel(vehicle, role, wheel_part, entry.get("position", Vector3.ZERO), damage, suspension)
 
+	## Ride height is chosen once in the Garage (see VehiclePartsFloatController's
+	## sibling VehicleSuspensionController) and locked in for the race — no live
+	## +/- control anymore. suspension.max_boost is only fully known once every
+	## wheel above has registered, which is why this seeding has to happen here
+	## rather than earlier.
+	var stored_offset: float = selections.get("ride_height_offset", 0.0)
+	suspension.offset = clampf(stored_offset, 0.0, suspension.max_boost)
+
 	for category in selections:
-		if category == "base" or category == "wheels":
+		if category == "base" or category == "wheels" or category == "ride_height_offset":
 			continue
 		var entry: Dictionary = selections[category]
 		var part: PartDefinition = entry.get("part")
@@ -113,6 +131,7 @@ static func build(selections: Dictionary) -> Node3D:
 		instance.position = entry.get("position", Vector3.ZERO)
 		instance.rotation.y = entry.get("rotation_y", 0.0)
 		damage.register_part(instance, category, part, part.placement_radius)
+		parts_float.register_part(instance)
 
 	var controller: Node3D = load(VEHICLE_CONTROLLER_SCENE).instantiate()
 	controller.add_child(vehicle)

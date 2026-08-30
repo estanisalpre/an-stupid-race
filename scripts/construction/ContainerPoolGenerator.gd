@@ -19,7 +19,7 @@ const OUTPUT_DIR := "res://data/containers/pool/"
 ## Regenerates the whole pool on disk. Deterministic in shape, random in
 ## contents — call randomize() beforehand if you want a fresh shuffle.
 static func generate_pool() -> void:
-	var parts_by_category := _load_all_parts()
+	var parts_by_category := load_all_parts()
 	DirAccess.make_dir_recursive_absolute(OUTPUT_DIR)
 
 	var accepted_scores: Array[float] = []
@@ -58,7 +58,10 @@ static func _mean(values: Array[float]) -> float:
 	return total / values.size()
 
 
-static func _load_all_parts() -> Dictionary:
+## Not underscore-prefixed: also used by MainMenu.gd's debug vehicle
+## shortcut to find modeled parts across the whole catalog, not just
+## whatever one random container happened to draw.
+static func load_all_parts() -> Dictionary:
 	var result := {}
 	for category in PartCategories.ALL:
 		var parts: Array[PartDefinition] = []
