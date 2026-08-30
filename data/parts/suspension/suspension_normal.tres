@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/PartDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "suspension_normal"
+display_name = "Normal Suspension"
+category = "suspension"
+flavor_text = "Does what suspension does."
+power_value = 2.5

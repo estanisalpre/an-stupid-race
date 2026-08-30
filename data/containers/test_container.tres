@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ContainerDefinition" format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/PartDefinition.gd" id="1_pdef"]
+[ext_resource type="Resource" path="res://data/parts/base/base_wooden_floor.tres" id="2_base"]
+[ext_resource type="Resource" path="res://data/parts/wheels/wheel_medium.tres" id="3_wheel"]
+[ext_resource type="Resource" path="res://data/parts/steering/steering_car_wheel.tres" id="4_steer"]
+[ext_resource type="Resource" path="res://data/parts/seats/seat_office_chair.tres" id="5_seat"]
+[ext_resource type="Resource" path="res://data/parts/engines/engine_generator.tres" id="6_engine"]
+[ext_resource type="Resource" path="res://data/parts/propulsion/propulsion_turbine.tres" id="7_prop"]
+[ext_resource type="Resource" path="res://data/parts/brakes/brakes_disc.tres" id="8_brake"]
+[ext_resource type="Script" path="res://scripts/construction/ContainerDefinition.gd" id="9_cdef"]
+
+[resource]
+script = ExtResource("9_cdef")
+id = "test_container"
+total_score = 16.5
+base = Array[ExtResource("1_pdef")]([ExtResource("2_base")])
+wheels = Array[ExtResource("1_pdef")]([ExtResource("3_wheel")])
+steering = Array[ExtResource("1_pdef")]([ExtResource("4_steer")])
+seats = Array[ExtResource("1_pdef")]([ExtResource("5_seat")])
+engines = Array[ExtResource("1_pdef")]([ExtResource("6_engine")])
+propulsion = Array[ExtResource("1_pdef")]([ExtResource("7_prop")])
+brakes = Array[ExtResource("1_pdef")]([ExtResource("8_brake")])

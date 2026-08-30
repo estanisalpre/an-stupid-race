@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dmnauhk1cq6gm"]
+
+[ext_resource type="PackedScene" uid="uid://f10llm4bl7mt" path="res://assets/models/parts/propulsion/propulsion_turbine/turbine_propulsion.glb" id="1_bgqag"]
+
+[node name="PropulsionTurbine" type="Node3D" unique_id=1152682295]
+
+[node name="Model" parent="." unique_id=1490738094 instance=ExtResource("1_bgqag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.43134, -1.4749912, 0.054719985)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/PartDefinition.gd" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/parts/wheels/wheel_medium.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "wheel_medium"
+display_name = "Medium Wheel"
+category = "wheels"
+flavor_text = "The compromise nobody's proud of."
+power_value = 2.5
+visual_scene = ExtResource("2")

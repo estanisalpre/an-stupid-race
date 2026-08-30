@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://csv3wew1ey1jl"]
+
+[ext_resource type="PackedScene" uid="uid://csh6sqj5lt6cr" path="res://assets/models/parts/seats/seat_office_chair/office_chair.glb" id="1_3yajr"]
+
+[node name="SeatOfficeChair" type="Node3D" unique_id=82816461]
+
+[node name="Model" parent="." unique_id=863097046 instance=ExtResource("1_3yajr")]

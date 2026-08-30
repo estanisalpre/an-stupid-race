@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/PartDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "body_banana"
+display_name = "Banana"
+category = "bodies"
+flavor_text = "It's a banana. We don't know why it works as a body either."
+power_value = 1.0

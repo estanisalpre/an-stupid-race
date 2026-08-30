@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/PartDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "seat_sofa"
+display_name = "Sofa"
+category = "seats"
+flavor_text = "Heaviest seat in the catalog. Also the comfiest."
+power_value = 1.5

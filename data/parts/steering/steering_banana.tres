@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/PartDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "steering_banana"
+display_name = "Banana Steering"
+category = "steering"
+flavor_text = "Precision: 1 star. Style: 5 stars."
+power_value = 0.5

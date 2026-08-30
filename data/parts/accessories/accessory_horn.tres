@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/PartDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "accessory_horn"
+display_name = "Horn"
+category = "accessories"
+flavor_text = "Honk if you're about to crash."
+power_value = 1.0

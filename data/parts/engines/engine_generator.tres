@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/PartDefinition.gd" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/parts/engines/engine_generator.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "engine_generator"
+display_name = "Generator Engine"
+category = "engines"
+flavor_text = "Technically makes power. Technically a vehicle problem now."
+power_value = 2.0
+visual_scene = ExtResource("2")

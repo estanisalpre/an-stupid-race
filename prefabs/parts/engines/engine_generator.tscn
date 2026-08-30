@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dpcfo0wmhkv14"]
+
+[ext_resource type="PackedScene" uid="uid://b8ntte2a50igi" path="res://assets/models/parts/engines/engine_generator/engine_generator.glb" id="1_if2lb"]
+
+[node name="EngineGenerator" type="Node3D" unique_id=847331989]
+
+[node name="Model" parent="." unique_id=2020194820 instance=ExtResource("1_if2lb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.135273, -0.54020935, -6.6222095)

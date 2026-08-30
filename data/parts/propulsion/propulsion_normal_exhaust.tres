@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/PartDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "propulsion_normal_exhaust"
+display_name = "Normal Exhaust"
+category = "propulsion"
+flavor_text = "Does its job. Quietly."
+power_value = 1.5

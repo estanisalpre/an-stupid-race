@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/PartDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "suspension_sport"
+display_name = "Sport Suspension"
+category = "suspension"
+flavor_text = "Stiff, sharp, unforgiving."
+power_value = 3.0

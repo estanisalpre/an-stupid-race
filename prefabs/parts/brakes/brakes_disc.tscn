@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://clq428pogp0hm"]
+
+[ext_resource type="ArrayMesh" uid="uid://dyxa1o1h2do41" path="res://assets/models/parts/brakes/brakes_disc/rotor_brake.obj" id="1_nvexl"]
+
+[node name="BrakesDisc" type="Node3D" unique_id=557774681]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=298987473]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, -0.019524, -0.0503565, 0)
+mesh = ExtResource("1_nvexl")

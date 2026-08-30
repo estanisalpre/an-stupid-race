@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bghve77d3ufgh"]
+
+[ext_resource type="PackedScene" uid="uid://w3qxtq7k2mgr" path="res://assets/models/parts/steering/steering_car_wheel/base_pipe.glb" id="1_r2l0m"]
+[ext_resource type="PackedScene" uid="uid://clcx1acai306c" path="res://assets/models/parts/steering/steering_car_wheel/steering_car_wheel.glb" id="2_k4l2y"]
+
+[node name="SteeringCarWheel" type="Node3D" unique_id=856112972]
+
+[node name="Column" parent="." unique_id=919627235 instance=ExtResource("1_r2l0m")]
+
+[node name="Wheel" parent="." unique_id=1220068379 instance=ExtResource("2_k4l2y")]
+transform = Transform3D(0.001, 0, 0, 0, -4.371139e-11, -0.001, 0, 0.001, -4.371139e-11, 0, 0.3, -0.75)

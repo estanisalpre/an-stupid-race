@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="ContainerDefinition" format=3 uid="uid://epyetc03ifo3"]
+
+[ext_resource type="Script" uid="uid://ctvusisw2swxk" path="res://scripts/construction/PartDefinition.gd" id="1_ikvsc"]
+[ext_resource type="Resource" path="res://data/parts/accessories/accessory_balloon.tres" id="2_c165o"]
+[ext_resource type="Resource" path="res://data/parts/base/base_wooden_floor.tres" id="3_lax8d"]
+[ext_resource type="Resource" path="res://data/parts/base/base_industrial_platform.tres" id="4_0eded"]
+[ext_resource type="Resource" path="res://data/parts/base/base_shopping_cart.tres" id="5_i4p1a"]
+[ext_resource type="Resource" path="res://data/parts/brakes/brakes_anchor.tres" id="6_qheni"]
+[ext_resource type="Resource" path="res://data/parts/brakes/brakes_disc.tres" id="7_rd2ot"]
+[ext_resource type="Resource" path="res://data/parts/brakes/brakes_none.tres" id="8_67m1n"]
+[ext_resource type="Resource" path="res://data/parts/brakes/brakes_bicycle.tres" id="9_ouhi6"]
+[ext_resource type="Resource" path="res://data/parts/engines/engine_kart.tres" id="10_bevt4"]
+[ext_resource type="Resource" path="res://data/parts/engines/engine_mystery.tres" id="11_ie7m3"]
+[ext_resource type="Resource" path="res://data/parts/engines/engine_industrial.tres" id="12_a34qe"]
+[ext_resource type="Resource" path="res://data/parts/engines/engine_lawnmower.tres" id="13_31yk0"]
+[ext_resource type="Resource" path="res://data/parts/propulsion/propulsion_normal_exhaust.tres" id="14_5xrs6"]
+[ext_resource type="Resource" path="res://data/parts/propulsion/propulsion_small_rocket.tres" id="15_h334a"]
+[ext_resource type="Resource" path="res://data/parts/propulsion/propulsion_propeller.tres" id="16_f1dk3"]
+[ext_resource type="Script" uid="uid://th3s2fm4ruhd" path="res://scripts/construction/ContainerDefinition.gd" id="17_e272u"]
+[ext_resource type="Resource" path="res://data/parts/seats/seat_sofa.tres" id="18_wvn4y"]
+[ext_resource type="Resource" path="res://data/parts/seats/seat_toilet.tres" id="19_mtrwm"]
+[ext_resource type="Resource" path="res://data/parts/seats/seat_kart.tres" id="20_1pnvf"]
+[ext_resource type="Resource" path="res://data/parts/seats/seat_office_chair.tres" id="21_k43kb"]
+[ext_resource type="Resource" path="res://data/parts/steering/steering_bicycle_handlebar.tres" id="22_hmc0j"]
+[ext_resource type="Resource" path="res://data/parts/steering/steering_joystick.tres" id="23_g6qet"]
+[ext_resource type="Resource" path="res://data/parts/steering/steering_car_wheel.tres" id="24_ihycw"]
+[ext_resource type="Resource" path="res://data/parts/steering/steering_banana.tres" id="25_fra70"]
+[ext_resource type="Resource" path="res://data/parts/suspension/suspension_normal.tres" id="26_2qw6v"]
+[ext_resource type="Resource" path="res://data/parts/wheels/wheel_medium.tres" id="27_2ptf4"]
+[ext_resource type="Resource" path="res://data/parts/wheels/wheel_small.tres" id="28_mcr8c"]
+[ext_resource type="Resource" path="res://data/parts/wheels/wheel_big.tres" id="29_wpwm5"]
+
+[resource]
+script = ExtResource("17_e272u")
+id = "container_024"
+total_score = 26.0
+base = Array[ExtResource("1_ikvsc")]([ExtResource("3_lax8d"), ExtResource("4_0eded"), ExtResource("5_i4p1a")])
+wheels = Array[ExtResource("1_ikvsc")]([ExtResource("27_2ptf4"), ExtResource("28_mcr8c"), ExtResource("29_wpwm5")])
+steering = Array[ExtResource("1_ikvsc")]([ExtResource("22_hmc0j"), ExtResource("23_g6qet"), ExtResource("24_ihycw"), ExtResource("25_fra70")])
+seats = Array[ExtResource("1_ikvsc")]([ExtResource("18_wvn4y"), ExtResource("19_mtrwm"), ExtResource("20_1pnvf"), ExtResource("21_k43kb")])
+engines = Array[ExtResource("1_ikvsc")]([ExtResource("10_bevt4"), ExtResource("11_ie7m3"), ExtResource("12_a34qe"), ExtResource("13_31yk0")])
+propulsion = Array[ExtResource("1_ikvsc")]([ExtResource("14_5xrs6"), ExtResource("15_h334a"), ExtResource("16_f1dk3")])
+brakes = Array[ExtResource("1_ikvsc")]([ExtResource("6_qheni"), ExtResource("7_rd2ot"), ExtResource("8_67m1n"), ExtResource("9_ouhi6")])
+suspension = Array[ExtResource("1_ikvsc")]([ExtResource("26_2qw6v")])
+accessories = Array[ExtResource("1_ikvsc")]([ExtResource("2_c165o")])

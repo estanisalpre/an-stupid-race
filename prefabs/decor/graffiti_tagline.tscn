@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://fjfqarmw2ghx"]
+
+[ext_resource type="FontFile" uid="uid://cux3dkg7cmi25" path="res://assets/ui/fonts/Street Graffity.ttf" id="1_a1fil"]
+
+[node name="GraffitiTagline" type="Label3D" unique_id=2099145222]
+modulate = Color(0.2, 0.75, 0.95, 1)
+text = "BUILD STUPID. RACE ANYWAY."
+font = ExtResource("1_a1fil")
+font_size = 36
+outline_size = 10

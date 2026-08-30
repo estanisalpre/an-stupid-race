@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/PartDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "steering_bicycle_handlebar"
+display_name = "Bicycle Handlebar"
+category = "steering"
+flavor_text = "Twitchy but honest."
+power_value = 2.0

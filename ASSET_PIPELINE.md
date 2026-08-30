@@ -32,6 +32,8 @@ Ningún gameplay code debería hardcodear valores de una pieza específica — t
 
 La escena que realmente se instancia en el vehículo: el `MeshInstance3D` del modelo (instanciado desde la capa 1), su `CollisionShape3D`, y el/los `Marker3D` que definen dónde conecta con otros sockets si esta pieza también expone sockets propios (ej. una Base expone `WHEEL_SOCKET_*`, `ENGINE_SOCKET`, etc.; una pieza simple como una rueda no expone sockets propios).
 
+Referencia real: `prefabs/parts/base/base_wooden_floor.tscn` ya tiene los 12 `Marker3D` de socket (ver diagrama de sockets en CLAUDE.md). Cualquier pieza nueva de categoría `base` necesita los mismos 12 markers, con los mismos nombres exactos, para que el wizard de armado del Garage (`scripts/ui/Garage.gd` + `scripts/construction/VehicleSockets.gd`) sepa dónde parentear el resto de las piezas.
+
 ## Pasos para agregar una pieza nueva
 
 1. Elegí la categoría y el `part_id` (snake_case, coherente con lo ya existente).

@@ -1,0 +1,376 @@
+[gd_scene format=3 uid="uid://p5lipsvcibm"]
+
+[ext_resource type="Script" uid="uid://cl6stl6squn41" path="res://scripts/ui/Garage.gd" id="1_j3g5m"]
+[ext_resource type="PackedScene" uid="uid://cp5yw6jl8lu0b" path="res://assets/models/environment/workshop/pallet.glb" id="2_07odk"]
+[ext_resource type="Script" uid="uid://bxvnl3at8bdxi" path="res://scripts/ui/GarageCameraFloat.gd" id="2_gchpb"]
+[ext_resource type="PackedScene" uid="uid://d084fknrfc1um" path="res://assets/models/environment/workshop/container_green.glb" id="2_scmrh"]
+[ext_resource type="PackedScene" uid="uid://dlq0f83vfb8wk" path="res://assets/models/environment/workshop/floor.glb" id="2_y3nqj"]
+[ext_resource type="PackedScene" uid="uid://cr32ntsg161pj" path="res://prefabs/decor/graffiti_title.tscn" id="3_8dx16"]
+[ext_resource type="PackedScene" uid="uid://d01e3cun0wa7m" path="res://assets/models/environment/workshop/light.glb" id="3_85531"]
+[ext_resource type="PackedScene" uid="uid://w50celgisnwt" path="res://assets/models/environment/workshop/drill.glb" id="3_g0la7"]
+[ext_resource type="PackedScene" uid="uid://b26sfrjeu81t0" path="res://assets/models/environment/workshop/lifeboat.glb" id="3_gchpb"]
+[ext_resource type="PackedScene" uid="uid://d2klc15t6rpd2" path="res://assets/models/environment/workshop/normal_wall.glb" id="3_pmpg1"]
+[ext_resource type="FontFile" uid="uid://bltkmk4gtogl1" path="res://assets/ui/fonts/Stupidland.ttf" id="4_i6drg"]
+[ext_resource type="PackedScene" uid="uid://rgxprv6hj4eb" path="res://assets/models/environment/workshop/plants.glb" id="4_k48rk"]
+[ext_resource type="PackedScene" uid="uid://cfmstvpwaa7dm" path="res://assets/models/environment/workshop/radio.glb" id="4_tua7d"]
+[ext_resource type="PackedScene" uid="uid://iv10gku2opv1" path="res://assets/models/environment/workshop/gas_tank.glb" id="4_vw3iy"]
+[ext_resource type="PackedScene" uid="uid://pmpam37aj3dk" path="res://assets/models/environment/workshop/red_toolbox.glb" id="5_1q2rv"]
+[ext_resource type="PackedScene" uid="uid://fjfqarmw2ghx" path="res://prefabs/decor/graffiti_tagline.tscn" id="5_3mxe8"]
+[ext_resource type="PackedScene" uid="uid://dc4dislk2adcx" path="res://assets/models/environment/workshop/wall_socket.glb" id="5_8dx16"]
+[ext_resource type="PackedScene" uid="uid://c40ftn5w3yitf" path="res://assets/models/environment/workshop/gas_can.glb" id="5_gcrit"]
+[ext_resource type="PackedScene" uid="uid://c4v7mydk8lath" path="res://assets/models/environment/workshop/screwdriver.glb" id="6_ebgf7"]
+[ext_resource type="PackedScene" uid="uid://cl1uugo4edfo0" path="res://assets/models/environment/workshop/whiteboard.glb" id="6_i6drg"]
+[ext_resource type="PackedScene" uid="uid://bprakmjryomqd" path="res://assets/models/environment/workshop/cardboard_boxes.glb" id="6_icuru"]
+[ext_resource type="PackedScene" uid="uid://dqpotn7akhlwv" path="res://assets/models/environment/workshop/trash.fbx" id="7_3mxe8"]
+[ext_resource type="PackedScene" uid="uid://bayl6a8wd56ap" path="res://assets/models/environment/workshop/wrench.glb" id="7_4ge0m"]
+[ext_resource type="PackedScene" uid="uid://dyu7d5e2ntacj" path="res://assets/models/environment/workshop/workbench.glb" id="8_i64dw"]
+[ext_resource type="PackedScene" uid="uid://dm4lvkaw8ru7l" path="res://assets/models/environment/workshop/wheels_stack.glb" id="8_scmrh"]
+[ext_resource type="PackedScene" uid="uid://ccvbqyfx885t2" path="res://assets/models/environment/workshop/traffic_cones.glb" id="9_gchpb"]
+[ext_resource type="PackedScene" uid="uid://c6ssjlctqk386" path="res://assets/models/environment/workshop/wood_toolbox.glb" id="9_n5vhi"]
+[ext_resource type="PackedScene" uid="uid://c6i8pxxm1rqoo" path="res://assets/models/environment/workshop/vines.glb" id="10_bek5m"]
+[ext_resource type="PackedScene" uid="uid://fvi1wd6trux1" path="res://assets/models/environment/workshop/sofa.glb" id="10_tua7d"]
+[ext_resource type="PackedScene" uid="uid://cwxr2crrw30x4" path="res://assets/models/environment/workshop/single_bed.glb" id="11_8dx16"]
+[ext_resource type="PackedScene" uid="uid://cemamxb4id0u0" path="res://assets/models/environment/workshop/sign.glb" id="12_i6drg"]
+[ext_resource type="PackedScene" uid="uid://cq2m146kmf4wb" path="res://assets/models/environment/workshop/shipping_container.glb" id="13_3mxe8"]
+[ext_resource type="PackedScene" uid="uid://dff1284jgl07i" path="res://assets/models/environment/workshop/rug.glb" id="14_wux11"]
+[ext_resource type="PackedScene" uid="uid://d2vvybqmrtdkx" path="res://assets/models/environment/workshop/power_box.glb" id="15_kicee"]
+[ext_resource type="PackedScene" uid="uid://dm1x7cos62gmc" path="res://assets/models/environment/workshop/pipes_2.glb" id="16_efkxf"]
+[ext_resource type="PackedScene" uid="uid://d1yttg1jb7n72" path="res://assets/models/environment/workshop/pipes.glb" id="17_ew2oe"]
+[ext_resource type="PackedScene" uid="uid://dtdxjdghp8ok2" path="res://assets/models/environment/workshop/papers.glb" id="18_di36t"]
+[ext_resource type="PackedScene" uid="uid://bonc4eqqh7brl" path="res://assets/models/environment/workshop/exploding_barrel.glb" id="19_g0la7"]
+[ext_resource type="PackedScene" uid="uid://jyhq6hjn055p" path="res://assets/models/environment/workshop/dumpster.glb" id="20_k48rk"]
+[ext_resource type="PackedScene" uid="uid://lyu5jhv6jxlc" path="res://assets/models/environment/workshop/crate.glb" id="21_1q2rv"]
+[ext_resource type="PackedScene" uid="uid://bheujxi28tf40" path="res://assets/models/environment/workshop/boxes_pile.glb" id="22_ebgf7"]
+[ext_resource type="PackedScene" uid="uid://6max4rt8nxyx" path="res://assets/models/environment/workshop/air_conditioner.glb" id="23_4ge0m"]
+[ext_resource type="PackedScene" uid="uid://ck82xmj2b6yu7" path="res://assets/models/environment/workshop/barrier_fixed.glb" id="26_i64dw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j3g5m"]
+albedo_color = Color(0.32, 0.32, 0.34, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_l0gw5"]
+size = Vector3(12, 0.3, 12)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_07odk"]
+sky_top_color = Color(0.38, 0.45, 0.55, 1)
+sky_horizon_color = Color(0.65, 0.67, 0.7, 1)
+ground_bottom_color = Color(0.2, 0.17, 0.13, 1)
+ground_horizon_color = Color(0.65, 0.67, 0.7, 1)
+
+[sub_resource type="Sky" id="Sky_85531"]
+sky_material = SubResource("ProceduralSkyMaterial_07odk")
+
+[sub_resource type="Environment" id="Environment_vw3iy"]
+background_mode = 1
+background_color = Color(0.08, 0.08, 0.1, 1)
+sky = SubResource("Sky_85531")
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.6, 0.65, 1)
+ambient_light_energy = 1.2
+
+[node name="Garage" type="Control" unique_id=97729822]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_j3g5m")
+
+[node name="PromptLabel" type="Label" parent="." unique_id=1897014966]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -56.0
+offset_right = 56.0
+offset_bottom = 23.0
+text = "YOUR GARAGE"
+horizontal_alignment = 1
+
+[node name="PreviewCamera" type="Camera3D" parent="." unique_id=1375128712]
+transform = Transform3D(0.7360971, -0.16489716, 0.65648305, 0, 0.96987206, 0.24361502, -0.67687595, -0.17932431, 0.71391994, 3.9518912, 2.1155558, 3.0524445)
+current = true
+script = ExtResource("2_gchpb")
+
+[node name="PreviewLight" type="DirectionalLight3D" parent="." unique_id=1605026903]
+transform = Transform3D(0.8660254, 0.3535534, -0.3535534, 0, 0.7071068, 0.7071068, 0.5, -0.61237246, 0.61237246, 1.3955035, 1.5677215, 0)
+
+[node name="VehicleAnchor" type="Node3D" parent="." unique_id=1269437160]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05828479, 0)
+
+[node name="OptionsRow" type="HBoxContainer" parent="." unique_id=511291318]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -176.0
+offset_top = -128.0
+offset_right = -176.0
+offset_bottom = -128.0
+theme_override_constants/separation = 12
+
+[node name="NextButton" type="Button" parent="." unique_id=1443335687]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -122.0
+offset_top = -58.0
+offset_right = -22.0
+offset_bottom = -18.0
+text = "NEXT ->"
+
+[node name="GarageRoom" type="Node3D" parent="." unique_id=1130961662]
+
+[node name="drill" parent="GarageRoom" unique_id=205193524 instance=ExtResource("3_g0la7")]
+transform = Transform3D(-0.5150185, -0.8570284, -0.016065003, 0.002428902, 0.017282538, -0.9998477, 0.8571755, -0.5149791, -0.00681919, 3.4599934, -0.22778392, -2.9924371)
+
+[node name="plants" parent="GarageRoom" unique_id=1842196243 instance=ExtResource("4_k48rk")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 2.9778488, 2.5695872, -6.8933535)
+
+[node name="red_toolbox" parent="GarageRoom" unique_id=1407746463 instance=ExtResource("5_1q2rv")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -7.0895367, -0.42837864, -2.5963688)
+
+[node name="screwdriver" parent="GarageRoom" unique_id=334398424 instance=ExtResource("6_ebgf7")]
+transform = Transform3D(0.18126155, 0, 0.084523655, 0, 0.2, 0, -0.084523655, 0, 0.18126155, 3.0171354, -0.43383503, 0)
+
+[node name="wrench" parent="GarageRoom" unique_id=1536354106 instance=ExtResource("7_4ge0m")]
+transform = Transform3D(2.1213202, 0, 2.1213202, 0, 3, 0, -2.1213202, 0, 2.1213202, 3.274713, -0.42239004, -0.58317137)
+
+[node name="wrench2" parent="GarageRoom" unique_id=365722141 instance=ExtResource("7_4ge0m")]
+transform = Transform3D(-8.742278e-08, 0, 2, 0, 2, 0, -2, 0, -8.742278e-08, 2.988883, -0.42239004, -1.2137711)
+
+[node name="Root Scene3" parent="GarageRoom" unique_id=2073865568 instance=ExtResource("8_i64dw")]
+transform = Transform3D(-5.6824803e-08, 0, -1.3, 0, 1.3, 0, 1.3, 0, -5.6824803e-08, -4.934849, 0.8744992, -6.362514)
+
+[node name="Root Scene2" parent="GarageRoom" unique_id=1517649998 instance=ExtResource("9_n5vhi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5758681, -0.4063487, 0)
+
+[node name="vines" parent="GarageRoom" unique_id=73680841 instance=ExtResource("10_bek5m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4893255, 3.9355624, -6.7186737)
+
+[node name="vines2" parent="GarageRoom" unique_id=1966489253 instance=ExtResource("10_bek5m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6068873, 3.9355624, -6.7186737)
+
+[node name="vines3" parent="GarageRoom" unique_id=984930321 instance=ExtResource("10_bek5m")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.6270337, 3.9355624, -6.4053655)
+
+[node name="vines4" parent="GarageRoom" unique_id=1441687879 instance=ExtResource("10_bek5m")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.6091523, 3.9355624, 4.526972)
+
+[node name="GraffitiTitle" parent="GarageRoom" unique_id=1022500800 instance=ExtResource("3_8dx16")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.8546824, 2.3254318, 1.7938116)
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.22670749, 0.22670749, 0.22670746, 1)
+text = "an stupid race"
+font = ExtResource("4_i6drg")
+font_size = 187
+outline_size = 5
+
+[node name="GraffitiTagline" parent="GarageRoom" unique_id=2099145222 instance=ExtResource("5_3mxe8")]
+transform = Transform3D(0.96814764, -0.25038, 0, 0.25038, 0.96814764, 0, 0, 0, 1, -0.34918776, 2.321202, -6.979039)
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0.29166216, 0.72445744, 0.30135986, 1)
+text = "Construye.
+Algo.
+Estúpido."
+font_size = 88
+outline_size = 37
+horizontal_alignment = 0
+
+[node name="green_container" parent="GarageRoom" unique_id=841041730 instance=ExtResource("2_scmrh")]
+transform = Transform3D(0.026047235, 0, 0.14772117, 0, 0.15, 0, -0.14772117, 0, 0.026047235, -2.526957, -0.40969753, 3.8594332)
+
+[node name="lifeboat" parent="GarageRoom" unique_id=2029596727 instance=ExtResource("3_gchpb")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 4.1636295, -0.4502861, -2.20288)
+
+[node name="radio" parent="GarageRoom" unique_id=1786028399 instance=ExtResource("4_tua7d")]
+transform = Transform3D(0.21213204, -0.072553426, 0.1993389, 0, 0.2819078, 0.10260604, -0.21213204, -0.072553426, 0.1993389, -4.820608, 0.25352252, -3.0197468)
+
+[node name="wall_socket" parent="GarageRoom" unique_id=965292255 instance=ExtResource("5_8dx16")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -3.5827503, 1.4407008, -6.9431286)
+
+[node name="wall_socket2" parent="GarageRoom" unique_id=605624490 instance=ExtResource("5_8dx16")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 0.992422, 1.4407008, -6.9431286)
+
+[node name="whiteboard" parent="GarageRoom" unique_id=1308577335 instance=ExtResource("6_i6drg")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -5.5084505, 1.1481181, -2.110201)
+
+[node name="trash" parent="GarageRoom" unique_id=509611817 instance=ExtResource("7_3mxe8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.47965783, -5.1857204)
+
+[node name="trash2" parent="GarageRoom" unique_id=153724528 instance=ExtResource("7_3mxe8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4426419, -0.47965783, -4.6346803)
+
+[node name="trash3" parent="GarageRoom" unique_id=1831399695 instance=ExtResource("7_3mxe8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8653576, -0.47965783, -5.2989244)
+
+[node name="trash4" parent="GarageRoom" unique_id=1657157813 instance=ExtResource("7_3mxe8")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 3.3682985, -0.47965783, -5.2989244)
+
+[node name="trash5" parent="GarageRoom" unique_id=1800798632 instance=ExtResource("7_3mxe8")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 3.116838, -0.41440743, -5.2989244)
+
+[node name="pallet" parent="GarageRoom" unique_id=219829686 instance=ExtResource("2_07odk")]
+transform = Transform3D(0.6999999, -0.6999999, 0.98994946, 0.98994946, 0.98994946, 0, -0.6999999, 0.6999999, 0.98994946, 0.52331007, 0.060381174, -5.8697987)
+
+[node name="light_1" parent="GarageRoom" unique_id=1992909541 instance=ExtResource("3_85531")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -2.5384142, 4.225065, -4.5284457)
+
+[node name="light_3" parent="GarageRoom" unique_id=844325337 instance=ExtResource("3_85531")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -2.5384142, 4.225065, 0.9637847)
+
+[node name="light_4" parent="GarageRoom" unique_id=1759182491 instance=ExtResource("3_85531")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 3.1592386, 4.225065, 0.9637847)
+
+[node name="light_2" parent="GarageRoom" unique_id=541082657 instance=ExtResource("3_85531")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 3.199054, 4.225065, -4.5284457)
+
+[node name="gas_tank" parent="GarageRoom" unique_id=426875141 instance=ExtResource("4_vw3iy")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 4.1154656, -0.45720053, -0.15727085)
+
+[node name="gas_can" parent="GarageRoom" unique_id=190117548 instance=ExtResource("5_gcrit")]
+transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, -4.3412986, -0.40556872, 2.4820342)
+
+[node name="boxes" parent="GarageRoom" unique_id=334000053 instance=ExtResource("6_icuru")]
+transform = Transform3D(-3.4969112e-08, 0, 0.8, 0, 0.8, 0, -0.8, 0, -3.4969112e-08, 4.775536, -0.4414773, 0.8144163)
+
+[node name="wheels" parent="GarageRoom" unique_id=1568535977 instance=ExtResource("8_scmrh")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -4.8253956, -0.43597353, 1.2906017)
+
+[node name="cone_1" parent="GarageRoom" unique_id=125037259 instance=ExtResource("9_gchpb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.382809, -0.42190742, -3.856271)
+
+[node name="cone_2" parent="GarageRoom" unique_id=1398260677 instance=ExtResource("9_gchpb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.436895, -0.42190742, -3.3692946)
+
+[node name="sofa" parent="GarageRoom" unique_id=1150954219 instance=ExtResource("10_tua7d")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.8931184, -0.39682984, -2.2187169)
+
+[node name="single_bed" parent="GarageRoom" unique_id=1819074589 instance=ExtResource("11_8dx16")]
+transform = Transform3D(-3.059797e-08, 0, 0.7, 0, 0.7, 0, -0.7, 0, -3.059797e-08, -4.409627, -0.4455074, 3.825561)
+
+[node name="sign" parent="GarageRoom" unique_id=978221511 instance=ExtResource("12_i6drg")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -0.7553554, -0.40071976, -5.4781084)
+
+[node name="container" parent="GarageRoom" unique_id=715210784 instance=ExtResource("13_3mxe8")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.923031, -0.40505815, -2.7362144)
+
+[node name="rug" parent="GarageRoom" unique_id=702646514 instance=ExtResource("14_wux11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0459414, -0.4024545, -1.691618)
+
+[node name="power_box" parent="GarageRoom" unique_id=2126427203 instance=ExtResource("15_kicee")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -0.7626376, -0.41067445, -6.411529)
+
+[node name="pipes_v2" parent="GarageRoom" unique_id=573176608 instance=ExtResource("16_efkxf")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -5.386262, -0.4371259, 0.917669)
+
+[node name="pipes" parent="GarageRoom" unique_id=1675046264 instance=ExtResource("17_ew2oe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25768626, -3.7227561, -7.169527)
+
+[node name="pipes2" parent="GarageRoom" unique_id=1011082303 instance=ExtResource("17_ew2oe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.244317, -3.7227561, -7.169527)
+
+[node name="pipes3" parent="GarageRoom" unique_id=659396281 instance=ExtResource("17_ew2oe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6800957, -3.7227561, -7.169527)
+
+[node name="papers_floor_1" parent="GarageRoom" unique_id=221393179 instance=ExtResource("18_di36t")]
+transform = Transform3D(1.409539, 0, -0.5130302, 0, 1.5, 0, 0.5130302, 0, 1.409539, 1.5181974, -0.39924452, -5.068202)
+
+[node name="papers_floor_2" parent="GarageRoom" unique_id=239615979 instance=ExtResource("18_di36t")]
+transform = Transform3D(0.84804803, 0, 0.5299192, 0, 1, 0, -0.5299192, 0, 0.84804803, 3.8023133, -0.39726457, -4.658754)
+
+[node name="papers_floor_3" parent="GarageRoom" unique_id=1913139947 instance=ExtResource("18_di36t")]
+transform = Transform3D(0.84804803, 0, 0.5299192, 0, 1, 0, -0.5299192, 0, 0.84804803, 3.8023133, -0.39726457, -1.0148158)
+
+[node name="papers_floor_4" parent="GarageRoom" unique_id=1223718668 instance=ExtResource("18_di36t")]
+transform = Transform3D(0.84804803, 0, 0.5299192, 0, 1, 0, -0.5299192, 0, 0.84804803, -3.91202, -0.39726457, 1.7987149)
+
+[node name="exploding_barrel" parent="GarageRoom" unique_id=63471243 instance=ExtResource("19_g0la7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3738594, -0.41686454, -6.077304)
+
+[node name="dumpster" parent="GarageRoom" unique_id=991088676 instance=ExtResource("20_k48rk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0698771, -0.37289613, -6.1842113)
+
+[node name="crate" parent="GarageRoom" unique_id=1627021211 instance=ExtResource("21_1q2rv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0527353, -0.40842128, 2.5207622)
+
+[node name="crate2" parent="GarageRoom" unique_id=903257207 instance=ExtResource("21_1q2rv")]
+transform = Transform3D(0.8870108, 0, -0.4617486, 0, 1, 0, 0.4617486, 0, 0.8870108, -5.0527353, 0.40987146, 2.4837809)
+
+[node name="boxes_pile" parent="GarageRoom" unique_id=1942920622 instance=ExtResource("22_ebgf7")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -4.3139052, -0.16252017, 0.21553802)
+
+[node name="Root Scene" parent="GarageRoom" unique_id=800987554 instance=ExtResource("23_4ge0m")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -4.6570973, 3.903686, -6.728095)
+
+[node name="Ceiling" type="MeshInstance3D" parent="GarageRoom" unique_id=1173353567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.853585, -1)
+material_override = SubResource("StandardMaterial3D_j3g5m")
+mesh = SubResource("BoxMesh_l0gw5")
+
+[node name="ShopLight" type="OmniLight3D" parent="GarageRoom" unique_id=1149860775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5507426, 3.8349023, 0.99380696)
+light_color = Color(1, 0.95, 0.84, 1)
+light_energy = 2.5
+omni_range = 10.0
+
+[node name="ShopLight4" type="OmniLight3D" parent="GarageRoom" unique_id=1445669074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1028929, 4.0010986, 0.99380696)
+light_color = Color(1, 0.95, 0.84, 1)
+light_energy = 2.5
+omni_range = 10.0
+
+[node name="ShopLight2" type="OmniLight3D" parent="GarageRoom" unique_id=1852491307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5507426, 3.894413, -4.5607243)
+light_color = Color(1, 0.95, 0.84, 1)
+light_energy = 2.5
+omni_range = 10.0
+
+[node name="ShopLight3" type="OmniLight3D" parent="GarageRoom" unique_id=694258126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.19815, 4.021717, -4.5607243)
+light_color = Color(1, 0.95, 0.84, 1)
+light_energy = 2.5
+omni_range = 10.0
+
+[node name="Floor1" parent="GarageRoom" unique_id=1608662392 instance=ExtResource("2_y3nqj")]
+transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 3, -3, -0.525, -4)
+
+[node name="Floor2" parent="GarageRoom" unique_id=144760081 instance=ExtResource("2_y3nqj")]
+transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 3, 3, -0.525, -4)
+
+[node name="Floor3" parent="GarageRoom" unique_id=1473599660 instance=ExtResource("2_y3nqj")]
+transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 3, -3, -0.525, 2)
+
+[node name="Floor4" parent="GarageRoom" unique_id=665900943 instance=ExtResource("2_y3nqj")]
+transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 3, 3, -0.525, 2)
+
+[node name="BackWall1" parent="GarageRoom" unique_id=1454424627 instance=ExtResource("3_pmpg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.4, -5.06172)
+
+[node name="BackWall2" parent="GarageRoom" unique_id=819934751 instance=ExtResource("3_pmpg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, -5.0510516)
+
+[node name="BackWall3" parent="GarageRoom" unique_id=76353014 instance=ExtResource("3_pmpg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.4, -5.0435038)
+
+[node name="SideWall1" parent="GarageRoom" unique_id=245549906 instance=ExtResource("3_pmpg1")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.978881, -0.4, -5)
+
+[node name="SideWall2" parent="GarageRoom" unique_id=1423387870 instance=ExtResource("3_pmpg1")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.9509754, -0.4, -1)
+
+[node name="SideWall3" parent="GarageRoom" unique_id=1786134590 instance=ExtResource("3_pmpg1")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.9323337, -0.4, 3)
+
+[node name="SideBarrielFixedWall3" parent="GarageRoom" unique_id=1533171601 instance=ExtResource("26_i64dw")]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 5.8071265, -0.4239589, 2.467884)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1792400989]
+environment = SubResource("Environment_vw3iy")

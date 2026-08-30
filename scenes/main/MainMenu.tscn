@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dun1w6w55mnla"]
+
+[ext_resource type="Script" uid="uid://c8m2ptpwd6yjo" path="res://scripts/ui/MainMenu.gd" id="1_qi05h"]
+
+[node name="MainMenu" type="Control" unique_id=696241690]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_qi05h")
+
+[node name="Background" type="ColorRect" parent="." unique_id=284358715]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.08, 0.1, 1)
+
+[node name="CenterBox" type="VBoxContainer" parent="." unique_id=1400108815]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="CenterBox" unique_id=1435580915]
+layout_mode = 2
+text = "AN STUPID RACE"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="CenterBox" unique_id=174724645]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 48)
+layout_mode = 2
+text = "PLAY"
+
+[node name="DebugVehicleButton" type="Button" parent="CenterBox" unique_id=762420348]
+unique_name_in_owner = true
+layout_mode = 2
+text = "DEBUG: VEHICLE TEST"

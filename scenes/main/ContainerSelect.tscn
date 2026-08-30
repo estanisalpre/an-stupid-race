@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://budgsm6j26q6h"]
+
+[ext_resource type="Script" uid="uid://bj5d4teokeni6" path="res://scripts/ui/ContainerSelect.gd" id="1_6suos"]
+
+[node name="ContainerSelect" type="Control" unique_id=821460675]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_6suos")
+
+[node name="Background" type="ColorRect" parent="." unique_id=412332351]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.08, 0.1, 1)
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1527770075]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -105.0
+offset_right = 105.0
+offset_bottom = 23.0
+text = "CHOOSE YOUR CONTAINER"
+horizontal_alignment = 1
+
+[node name="CountdownLabel" type="Label" parent="." unique_id=759934421]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -21.0
+offset_top = 40.0
+offset_right = 21.0
+offset_bottom = 63.0
+text = "00:20"
+horizontal_alignment = 1
+
+[node name="ContainerGrid" type="GridContainer" parent="." unique_id=2143419215]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -176.0
+offset_top = -174.0
+offset_right = 420.0
+offset_bottom = 38.0
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 4
+
+[node name="ContainerButton0" type="Button" parent="ContainerGrid" unique_id=1075559601]
+custom_minimum_size = Vector2(140, 100)
+layout_mode = 2
+text = "CONTAINER 01"
+
+[node name="ContainerButton1" type="Button" parent="ContainerGrid" unique_id=1127679483]
+custom_minimum_size = Vector2(140, 100)
+layout_mode = 2
+text = "CONTAINER 02"
+
+[node name="ContainerButton2" type="Button" parent="ContainerGrid" unique_id=929081838]
+custom_minimum_size = Vector2(140, 100)
+layout_mode = 2
+text = "CONTAINER 03"
+
+[node name="ContainerButton3" type="Button" parent="ContainerGrid" unique_id=2033836907]
+custom_minimum_size = Vector2(140, 100)
+layout_mode = 2
+text = "CONTAINER 04"
+
+[node name="ContainerButton4" type="Button" parent="ContainerGrid" unique_id=610717519]
+custom_minimum_size = Vector2(140, 100)
+layout_mode = 2
+text = "CONTAINER 05"
+
+[node name="ContainerButton5" type="Button" parent="ContainerGrid" unique_id=1905686822]
+custom_minimum_size = Vector2(140, 100)
+layout_mode = 2
+text = "CONTAINER 06"
+
+[node name="ContainerButton6" type="Button" parent="ContainerGrid" unique_id=1376731062]
+custom_minimum_size = Vector2(140, 100)
+layout_mode = 2
+text = "CONTAINER 07"
+
+[node name="ContainerButton7" type="Button" parent="ContainerGrid" unique_id=534845117]
+custom_minimum_size = Vector2(140, 100)
+layout_mode = 2
+text = "CONTAINER 08"
+
+[node name="SelectTimer" type="Timer" parent="." unique_id=1751769836]
+unique_name_in_owner = true
+wait_time = 20.0
+one_shot = true
+autostart = true

@@ -4,7 +4,7 @@ extends CanvasLayer
 
 @export var vehicle_path: NodePath
 
-var _vehicle: VehicleBody3D
+var _vehicle: RigidBody3D
 
 func _ready() -> void:
 	_vehicle = get_node_or_null(vehicle_path)

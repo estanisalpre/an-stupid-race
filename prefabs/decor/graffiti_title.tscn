@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cr32ntsg161pj"]
+
+[ext_resource type="FontFile" uid="uid://cux3dkg7cmi25" path="res://assets/ui/fonts/Street Graffity.ttf" id="1_8edwa"]
+
+[node name="GraffitiTitle" type="Label3D" unique_id=1022500800]
+modulate = Color(0.95, 0.2, 0.35, 1)
+text = "AN STUPID RACE"
+font = ExtResource("1_8edwa")
+font_size = 64
+outline_size = 14

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/PartDefinition.gd" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/parts/wheels/wheel_small.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "wheel_small"
+display_name = "Small Wheel"
+category = "wheels"
+flavor_text = "Spins fast. Grips less."
+power_value = 1.5
+visual_scene = ExtResource("2")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene format=3 uid="uid://d7kjup4rnvsg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.35, 0.55, 0.9, 1)
@@ -14,73 +14,53 @@ background_mode = 2
 sky = SubResource("Sky_main")
 ambient_light_source = 3
 ambient_light_color = Color(1, 1, 1, 1)
-ambient_light_sky_contribution = 1.0
 
-[sub_resource type="BoxMesh" id="BoxMesh_ground"]
-size = Vector3(60, 1, 80)
+[sub_resource type="BoxMesh" id="BoxMesh_5i7rj"]
+size = Vector3(60, 1, 300)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
-size = Vector3(60, 1, 80)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8nltd"]
 albedo_color = Color(0.25, 0.65, 0.3, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_ramp"]
-size = Vector3(6, 0.4, 10)
+[sub_resource type="BoxShape3D" id="BoxShape3D_00pls"]
+size = Vector3(60, 1, 300)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ramp"]
+[sub_resource type="BoxMesh" id="BoxMesh_ramp"]
 size = Vector3(6, 0.4, 10)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ramp"]
 albedo_color = Color(0.6, 0.6, 0.65, 1)
 
-[sub_resource type="BoxMesh" id="BoxMesh_landing"]
-size = Vector3(8, 0.6, 10)
+[sub_resource type="BoxShape3D" id="BoxShape3D_ramp"]
+size = Vector3(6, 0.4, 10)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_landing"]
-size = Vector3(8, 0.6, 10)
+[node name="TestTrack" type="Node3D" unique_id=126230987]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_landing"]
-albedo_color = Color(0.95, 0.75, 0.15, 1)
-
-[node name="TestTrack" type="Node3D"]
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2119036355]
 environment = SubResource("Environment_main")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1604351871]
 transform = Transform3D(0.866, -0.433, 0.25, 0, 0.5, 0.866, -0.5, -0.75, 0.433, 0, 10, 0)
 shadow_enabled = true
 
-[node name="SpawnPoint" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 10)
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1360998715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 220)
 
-[node name="Ground" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -10)
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1504061036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 100)
 
-[node name="GroundMesh" type="MeshInstance3D" parent="Ground"]
-mesh = SubResource("BoxMesh_ground")
-surface_material_override/0 = SubResource("StandardMaterial3D_ground")
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground" unique_id=1651561977]
+mesh = SubResource("BoxMesh_5i7rj")
+surface_material_override/0 = SubResource("StandardMaterial3D_8nltd")
 
-[node name="GroundCollision" type="CollisionShape3D" parent="Ground"]
-shape = SubResource("BoxShape3D_ground")
+[node name="GroundCollision" type="CollisionShape3D" parent="Ground" unique_id=1531781887]
+shape = SubResource("BoxShape3D_00pls")
 
-[node name="Ramp" type="StaticBody3D" parent="."]
+[node name="Ramp" type="StaticBody3D" parent="." unique_id=2133123899]
 transform = Transform3D(1, 0, 0, 0, 0.951, 0.309, 0, -0.309, 0.951, 0, 1.2, -14)
 
-[node name="RampMesh" type="MeshInstance3D" parent="Ramp"]
+[node name="RampMesh" type="MeshInstance3D" parent="Ramp" unique_id=538097658]
 mesh = SubResource("BoxMesh_ramp")
 surface_material_override/0 = SubResource("StandardMaterial3D_ramp")
 
-[node name="RampCollision" type="CollisionShape3D" parent="Ramp"]
+[node name="RampCollision" type="CollisionShape3D" parent="Ramp" unique_id=357770706]
 shape = SubResource("BoxShape3D_ramp")
-
-[node name="Landing" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -27)
-
-[node name="LandingMesh" type="MeshInstance3D" parent="Landing"]
-mesh = SubResource("BoxMesh_landing")
-surface_material_override/0 = SubResource("StandardMaterial3D_landing")
-
-[node name="LandingCollision" type="CollisionShape3D" parent="Landing"]
-shape = SubResource("BoxShape3D_landing")

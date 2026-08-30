@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b7hxp8sl7nuv3"]
+
+[ext_resource type="PackedScene" uid="uid://0dbmbcrfqtyc" path="res://assets/models/parts/base/base_wooden_floor/base_wooden_floor.glb" id="1_ubeum"]
+
+[node name="BaseWoodenFloor" type="Node3D" unique_id=253363006]
+
+[node name="Model" parent="." unique_id=722886715 instance=ExtResource("1_ubeum")]
+
+[node name="WHEEL_SOCKET_FRONT_LEFT" type="Marker3D" parent="." unique_id=1268459149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 1.5)
+
+[node name="WHEEL_SOCKET_FRONT_RIGHT" type="Marker3D" parent="." unique_id=1197370971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1.5)
+
+[node name="WHEEL_SOCKET_REAR_LEFT" type="Marker3D" parent="." unique_id=1375291769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -1.5)
+
+[node name="WHEEL_SOCKET_REAR_RIGHT" type="Marker3D" parent="." unique_id=2015457133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -1.5)
+
+[node name="SEAT_SOCKET" type="Marker3D" parent="." unique_id=582393239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.4)
+
+[node name="STEERING_SOCKET" type="Marker3D" parent="." unique_id=760118707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.1)
+
+[node name="ENGINE_SOCKET" type="Marker3D" parent="." unique_id=1286200592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -1.2)
+
+[node name="BRAKE_SOCKET" type="Marker3D" parent="." unique_id=1698312511]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 1.7)
+
+[node name="PROPULSION_SOCKET" type="Marker3D" parent="." unique_id=1034350676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -1.8)
+
+[node name="SUSPENSION_SOCKET" type="Marker3D" parent="." unique_id=80569313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="BODY_SOCKET" type="Marker3D" parent="." unique_id=1277879793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="ACCESSORY_SOCKET" type="Marker3D" parent="." unique_id=1671017070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -1.6)

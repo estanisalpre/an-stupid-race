@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dbaf5g3nc6app"]
+
+[ext_resource type="Script" uid="uid://c4plaxbtnfors" path="res://scripts/ui/LoadingScreen.gd" id="1_jr7c1"]
+
+[node name="Loading" type="Control" unique_id=1464058336]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_jr7c1")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1328046750]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.08, 0.1, 1)
+
+[node name="LoadingLabel" type="Label" parent="." unique_id=78206367]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.5
+offset_top = -11.5
+offset_right = 95.5
+offset_bottom = 11.5
+text = "LOADING CONTAINERS..."
+horizontal_alignment = 1

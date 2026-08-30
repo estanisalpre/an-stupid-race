@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/PartDefinition.gd" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/parts/seats/seat_office_chair.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "seat_office_chair"
+display_name = "Office Chair"
+category = "seats"
+flavor_text = "Ergonomically designed. Aerodynamically... not so much."
+power_value = 2.0
+visual_scene = ExtResource("2")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/PartDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "engine_industrial"
+display_name = "Industrial Engine"
+category = "engines"
+flavor_text = "Overkill, and proud of it."
+power_value = 4.0

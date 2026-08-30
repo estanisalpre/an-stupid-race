@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/PartDefinition.gd" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/parts/steering/steering_car_wheel.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "steering_car_wheel"
+display_name = "Car Steering Wheel"
+category = "steering"
+flavor_text = "Boringly effective."
+power_value = 3.0
+visual_scene = ExtResource("2")
