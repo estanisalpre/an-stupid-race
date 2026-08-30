@@ -11,3 +11,4 @@ category = "wheels"
 flavor_text = "The compromise nobody's proud of."
 power_value = 2.5
 visual_scene = ExtResource("2")
+max_ride_height_boost = 0.03

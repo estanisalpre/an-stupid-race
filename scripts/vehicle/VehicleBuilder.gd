@@ -11,7 +11,17 @@ extends RefCounted
 ## (engine_power/grip/etc.) aren't wired into the physics yet.
 
 const WHEEL_RAY_CLEARANCE := 0.2
-const CHASSIS_COLLISION_SIZE := Vector3(4.8, 0.4, 3.7)
+## Kept short (Y) and lifted off the ground (see collision.position below) on
+## purpose: this box is only meant to catch side/roof impacts (crashes,
+## rollovers). Its old size had the belly sitting basically AT ground level
+## — lower than the wheels' own suspension travel — so it rammed straight
+## into any bump or ramp before the wheel's raycast ever got a chance to
+## lift the suspension over it (confirmed by actually driving into one:
+## the wheel would still be airborne while the chassis had already stopped
+## the car dead). Ground-following is entirely the wheels' job; this box
+## should never be what's touching the ground.
+const CHASSIS_COLLISION_SIZE := Vector3(4.8, 0.2, 3.7)
+const CHASSIS_COLLISION_Y_OFFSET := 0.1
 const VEHICLE_CONTROLLER_SCENE := "res://addons/gevp/scenes/vehicle_controller.tscn"
 
 const WHEEL_ROLE_TO_EXPORT := {
@@ -31,6 +41,15 @@ const WHEEL_ROLE_TO_EXPORT := {
 static func build(selections: Dictionary) -> Node3D:
 	var base_part: PartDefinition = selections.get("base")
 	var base_instance: Node3D = base_part.visual_scene.instantiate()
+	## Matches Garage.gd's _place_base: shift the base's own VISUAL children
+	## up by base_ride_height, not base_instance itself — base_instance has
+	## to stay at the vehicle's true origin, since wheels (siblings of
+	## base_instance, not its children) and every other part's stored
+	## position were all measured relative to that same unshifted frame in
+	## the Garage. Moving base_instance would drag that frame along with it
+	## and put everything back at zero gap.
+	for child in base_instance.get_children():
+		child.position.y += base_part.base_ride_height
 
 	var vehicle := Vehicle.new()
 	vehicle.name = "Vehicle"
@@ -41,6 +60,7 @@ static func build(selections: Dictionary) -> Node3D:
 	var box := BoxShape3D.new()
 	box.size = CHASSIS_COLLISION_SIZE
 	collision.shape = box
+	collision.position.y = CHASSIS_COLLISION_Y_OFFSET
 	vehicle.add_child(collision)
 
 	## gevp's Vehicle lazily recomputes and reassigns its own `inertia` on the
@@ -64,12 +84,22 @@ static func build(selections: Dictionary) -> Node3D:
 	)
 	vehicle.vehicle_inertia = box_inertia * vehicle.inertia_multiplier
 
+	var damage := VehicleDamageController.new()
+	damage.name = "DamageController"
+	damage.setup(vehicle)
+	vehicle.add_child(damage)
+
+	var suspension := VehicleSuspensionController.new()
+	suspension.name = "SuspensionController"
+	suspension.setup(vehicle)
+	vehicle.add_child(suspension)
+
 	var wheel_data: Dictionary = selections.get("wheels", {})
 	for role in WHEEL_ROLE_TO_EXPORT:
 		var entry: Dictionary = wheel_data.get(role, {})
 		var wheel_part: PartDefinition = entry.get("part")
 		if wheel_part != null:
-			_build_wheel(vehicle, role, wheel_part, entry.get("position", Vector3.ZERO))
+			_build_wheel(vehicle, role, wheel_part, entry.get("position", Vector3.ZERO), damage, suspension)
 
 	for category in selections:
 		if category == "base" or category == "wheels":
@@ -82,6 +112,7 @@ static func build(selections: Dictionary) -> Node3D:
 		base_instance.add_child(instance)
 		instance.position = entry.get("position", Vector3.ZERO)
 		instance.rotation.y = entry.get("rotation_y", 0.0)
+		damage.register_part(instance, category, part, part.placement_radius)
 
 	var controller: Node3D = load(VEHICLE_CONTROLLER_SCENE).instantiate()
 	controller.add_child(vehicle)
@@ -89,7 +120,7 @@ static func build(selections: Dictionary) -> Node3D:
 	return controller
 
 
-static func _build_wheel(vehicle: Vehicle, role: String, wheel_part: PartDefinition, local_position: Vector3) -> void:
+static func _build_wheel(vehicle: Vehicle, role: String, wheel_part: PartDefinition, local_position: Vector3, damage: VehicleDamageController, suspension: VehicleSuspensionController) -> void:
 	var wheel := Wheel.new()
 	wheel.name = role
 	wheel.position = local_position + Vector3(0, WHEEL_RAY_CLEARANCE, 0)
@@ -105,6 +136,8 @@ static func _build_wheel(vehicle: Vehicle, role: String, wheel_part: PartDefinit
 		wheel_visual_anchor.add_child(visual)
 
 	vehicle.set(WHEEL_ROLE_TO_EXPORT[role], wheel)
+	damage.register_part(wheel_visual_anchor, "wheels", wheel_part, wheel_part.placement_radius, wheel)
+	suspension.register_wheel(wheel, wheel_part)
 
 
 static func _build_torque_curve() -> Curve:

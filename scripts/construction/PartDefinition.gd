@@ -57,9 +57,28 @@ extends Resource
 ## ignore this and always rest at the base's own floor level (y = 0).
 @export var base_surface_height: float = 0.2
 
+## Only meaningful for category == "base": how high (meters) this base's
+## own bottom sits above the true ground. A real car's body sits above its
+## axles with the wheels visibly hanging below it, not flush with the
+## ground — this is what actually creates that gap for wheels to occupy
+## (see Garage.gd's wheel ceiling: y = 0 is this base's own bottom, so
+## anything below that is empty space up to this height). A tall,
+## hull-shaped base (a lifeboat, say) would want a bigger value here than a
+## flat go-kart floor, so a normal-sized wheel still fits underneath it.
+@export var base_ride_height: float = 0.3
+
 ## Only meaningful for category == "base": XZ size (meters) of the area
 ## wheels specifically are allowed to be placed within. Separate from (and
 ## normally wider than) base_footprint — a wheel stance wider than the
 ## base's own visual footprint is a completely normal thing to want, so
 ## wheels ignore base_footprint entirely and use this instead.
 @export var wheel_footprint: Vector2 = Vector2(6.0, 3.6)
+
+## Only meaningful for category == "wheels": how much (meters) the player
+## can raise ride height with this wheel mounted (see
+## VehicleSuspensionController and DebugHUD's suspension buttons) — 0.0
+## means this wheel can't lift the chassis at all. A flat per-part number
+## rather than a formula off wheel size, so it's easy to hand-tune. When a
+## vehicle has wheels of different sizes on different corners, the
+## smallest wheel's value is what limits the whole car.
+@export var max_ride_height_boost: float = 0.0

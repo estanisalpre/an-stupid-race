@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://d7kjup4rnvsg"]
 
+[ext_resource type="Script" path="res://scripts/world/TestTrackObstacles.gd" id="1_obstacles"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_top_color = Color(0.35, 0.55, 0.9, 1)
 sky_horizon_color = Color(0.75, 0.85, 0.95, 1)
@@ -16,13 +18,13 @@ ambient_light_source = 3
 ambient_light_color = Color(1, 1, 1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_5i7rj"]
-size = Vector3(60, 1, 300)
+size = Vector3(100, 1, 300)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8nltd"]
 albedo_color = Color(0.25, 0.65, 0.3, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_00pls"]
-size = Vector3(60, 1, 300)
+size = Vector3(100, 1, 300)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ramp"]
 size = Vector3(6, 0.4, 10)
@@ -32,6 +34,24 @@ albedo_color = Color(0.6, 0.6, 0.65, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ramp"]
 size = Vector3(6, 0.4, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ramp_big"]
+size = Vector3(8, 0.4, 12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ramp_big"]
+albedo_color = Color(0.7, 0.35, 0.15, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ramp_big"]
+size = Vector3(8, 0.4, 12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ramp_low"]
+size = Vector3(7, 0.3, 7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ramp_low"]
+albedo_color = Color(0.6, 0.6, 0.65, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ramp_low"]
+size = Vector3(7, 0.3, 7)
 
 [node name="TestTrack" type="Node3D" unique_id=126230987]
 
@@ -64,3 +84,26 @@ surface_material_override/0 = SubResource("StandardMaterial3D_ramp")
 
 [node name="RampCollision" type="CollisionShape3D" parent="Ramp" unique_id=357770706]
 shape = SubResource("BoxShape3D_ramp")
+
+[node name="BigJump" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.809, 0.588, 0, -0.588, 0.809, 0, 1.6, 90)
+
+[node name="BigJumpMesh" type="MeshInstance3D" parent="BigJump"]
+mesh = SubResource("BoxMesh_ramp_big")
+surface_material_override/0 = SubResource("StandardMaterial3D_ramp_big")
+
+[node name="BigJumpCollision" type="CollisionShape3D" parent="BigJump"]
+shape = SubResource("BoxShape3D_ramp_big")
+
+[node name="LowRamp" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0, 1.0, 150)
+
+[node name="LowRampMesh" type="MeshInstance3D" parent="LowRamp"]
+mesh = SubResource("BoxMesh_ramp_low")
+surface_material_override/0 = SubResource("StandardMaterial3D_ramp_low")
+
+[node name="LowRampCollision" type="CollisionShape3D" parent="LowRamp"]
+shape = SubResource("BoxShape3D_ramp_low")
+
+[node name="Obstacles" type="Node3D" parent="."]
+script = ExtResource("1_obstacles")

@@ -11,3 +11,4 @@ category = "wheels"
 flavor_text = "Rolls over anything. Including good judgment."
 power_value = 3.5
 visual_scene = ExtResource("2")
+max_ride_height_boost = 0.06

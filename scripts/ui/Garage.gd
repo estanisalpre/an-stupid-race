@@ -8,9 +8,11 @@ extends Control
 ## off the placeholder or overlapping another part; only a green drop is
 ## accepted. While a part is actively grabbed (either fresh from the palette
 ## or an already-placed one being re-dragged), Q/E rotate it and Shift/Ctrl
-## raise/lower it — everything except wheels, which stay flat and use their
-## own (usually wider) placement area since a wheel stance wider than the
-## base's own footprint is normal. Wheels' front/rear + left/right role
+## raise/lower it. Wheels don't rotate, and use their own (usually wider)
+## placement area since a wheel stance wider than the base's own footprint
+## is normal — Shift/Ctrl still raises/lowers them, but capped so they
+## never rise above the base itself (the base is their ceiling, the mirror
+## of the floor everything else rests on). Wheels' front/rear + left/right role
 ## (needed by VehicleBuilder's physics rig) is inferred from which quadrant
 ## of the base they land in, not from a fixed socket. FINISH lights up once
 ## every mandatory category (all 4 wheel roles included) is filled, and
@@ -26,6 +28,13 @@ const GRAB_RADIUS_PX := 40.0
 
 const GHOST_VALID_COLOR := Color(0.3, 1.0, 0.3, 0.55)
 const GHOST_INVALID_COLOR := Color(1.0, 0.25, 0.25, 0.55)
+
+## GeometryInstance3D.transparency, not opacity — 0.8 transparency = 20%
+## opacity. Wheels sit at floor height, effectively "inside" a tall base
+## (like a lifeboat hull) rather than obviously beside it, so fading the
+## base while a wheel is actively being placed/moved is what actually lets
+## you see where it's landing underneath.
+const WHEEL_PLACEMENT_TRANSPARENCY := 0.8
 
 ## Q/E rotation speed and Shift/Ctrl height speed while a part is grabbed.
 const ROTATE_SPEED := deg_to_rad(90.0)
@@ -80,6 +89,12 @@ var _drag_height_offset := 0.0
 var _valid_material: StandardMaterial3D
 var _invalid_material: StandardMaterial3D
 
+## Snapshot of the base model's OWN nodes (taken right after instancing it,
+## before any placed part/arrow/ghost becomes a sibling under _vehicle_root)
+## — so fading "the base" only fades the base's own meshes, never whatever
+## else has been dropped onto it.
+var _base_visual_nodes: Array[Node] = []
+
 func _ready() -> void:
 	get_node("/root/MusicManager").play_workshop()
 	_container = get_node("/root/MatchState").player_container
@@ -126,6 +141,17 @@ func _place_base(part: PartDefinition) -> void:
 		return
 	_vehicle_root = part.visual_scene.instantiate()
 	_vehicle_anchor.add_child(_vehicle_root)
+	_base_visual_nodes = _vehicle_root.get_children()
+	## Shifts the base's own VISUAL children up by base_ride_height — NOT
+	## _vehicle_root itself, which has to stay anchored at true y = 0,
+	## since every placement calculation (_project_to_base, the wheel
+	## ceiling in _check_placement, ...) measures local space relative to
+	## _vehicle_root. Moving _vehicle_root instead would drag that whole
+	## reference frame along with the mesh and cancel the gap out to
+	## nothing (found this the hard way — the first version of this fix
+	## moved _vehicle_root and produced a gap of exactly zero).
+	for node in _base_visual_nodes:
+		node.position.y += part.base_ride_height
 	_blink_in(_vehicle_root)
 	_add_forward_arrow(part)
 
@@ -220,6 +246,7 @@ func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
 
 	var category: String = data["category"]
 	var part: PartDefinition = data["part"]
+	_set_base_transparency(WHEEL_PLACEMENT_TRANSPARENCY if category == "wheels" else 0.0)
 
 	if _new_part_ghost == null:
 		_drag_rotation_y = 0.0
@@ -251,6 +278,7 @@ func _on_chip_drag_ended() -> void:
 	_ghost_committed = false
 	_new_part_category = ""
 	_new_part_part = null
+	_set_base_transparency(0.0)
 
 func _update_new_part_ghost(category: String, part: PartDefinition, local_position: Vector3, valid: bool) -> void:
 	if _new_part_ghost == null:
@@ -277,10 +305,17 @@ func _clear_new_part_ghost() -> void:
 ## hand-rolled equivalent driven by _gui_input.
 ## ---------------------------------------------------------------------
 
-## Q/E rotate and Shift/Ctrl raise/lower whichever part is currently grabbed
-## (a fresh palette drag or an existing part being re-dragged) — everything
-## except wheels, which stay flat on the floor. Runs every frame rather than
-## on discrete key-press events so holding a key gives smooth control.
+## Q/E rotate and Shift/Ctrl raise/lower whichever part is currently
+## grabbed (a fresh palette drag or an existing part being re-dragged).
+## Wheels don't rotate (spinning a wheel model in place makes no sense),
+## but they DO move vertically now — just capped the other way around from
+## everything else: normal parts rest ON the base and can't sink below its
+## floor; wheels sit AT/BELOW the base's own reference plane (floor level)
+## and can't rise back UP THROUGH it — the base is effectively their
+## ceiling, so a wheel can be tucked arbitrarily far below a tall,
+## hull-shaped base without ever poking up inside it. Runs every frame
+## rather than on discrete key-press events so holding a key gives smooth
+## control.
 func _process(delta: float) -> void:
 	if not _in_freeform:
 		return
@@ -299,14 +334,17 @@ func _process(delta: float) -> void:
 		part = _new_part_part
 		category = _new_part_category
 
-	if instance == null or category == "wheels" or category == "":
+	if instance == null or category == "" or part == null:
 		return
 
+	var is_wheel := category == "wheels"
+
 	var rotate_dir := 0.0
-	if Input.is_physical_key_pressed(KEY_E):
-		rotate_dir += 1.0
-	if Input.is_physical_key_pressed(KEY_Q):
-		rotate_dir -= 1.0
+	if not is_wheel:
+		if Input.is_physical_key_pressed(KEY_E):
+			rotate_dir += 1.0
+		if Input.is_physical_key_pressed(KEY_Q):
+			rotate_dir -= 1.0
 
 	var height_dir := 0.0
 	if Input.is_physical_key_pressed(KEY_SHIFT):
@@ -317,20 +355,21 @@ func _process(delta: float) -> void:
 	if rotate_dir == 0.0 and height_dir == 0.0:
 		return
 
-	if part == null:
-		return
-
 	_drag_rotation_y += rotate_dir * ROTATE_SPEED * delta
 	_drag_height_offset += height_dir * HEIGHT_SPEED * delta
-	## Clamp right here (not just via _check_placement's red tint) so Ctrl
-	## physically stops the part at the floor's surface instead of letting
-	## it visibly sink through while merely turning red.
-	_drag_height_offset = maxf(_drag_height_offset, part.ground_clearance - _rest_height_for(category, part))
+	## Clamp right here (not just via _check_placement's red tint) so
+	## Shift/Ctrl physically stop the part at its limit instead of letting
+	## it visibly sink/rise through while merely turning red.
+	if is_wheel:
+		_drag_height_offset = minf(_drag_height_offset, -_rest_height_for(category, part))
+	else:
+		_drag_height_offset = maxf(_drag_height_offset, part.ground_clearance - _rest_height_for(category, part))
 
 	var new_pos := instance.position
 	new_pos.y = _rest_height_for(category, part) + _drag_height_offset
 	instance.position = new_pos
-	instance.rotation.y = _drag_rotation_y
+	if not is_wheel:
+		instance.rotation.y = _drag_rotation_y
 
 	var valid := _check_placement(category, part, new_pos, ignore_instance)
 	_tint_subtree(instance, valid)
@@ -377,6 +416,7 @@ func _try_begin_move(screen_pos: Vector2) -> void:
 	}
 	_drag_rotation_y = entry.get("rotation_y", 0.0)
 	_drag_height_offset = entry["position"].y - _rest_height_for(entry["category"], entry["part"])
+	_set_base_transparency(WHEEL_PLACEMENT_TRANSPARENCY if entry["category"] == "wheels" else 0.0)
 	mouse_default_cursor_shape = Control.CURSOR_DRAG
 
 func _update_move(screen_pos: Vector2) -> void:
@@ -411,6 +451,7 @@ func _end_move() -> void:
 
 	_moving = {}
 	mouse_default_cursor_shape = Control.CURSOR_ARROW
+	_set_base_transparency(0.0)
 
 func _find_nearest_placed(screen_pos: Vector2) -> Dictionary:
 	var camera := get_viewport().get_camera_3d()
@@ -487,12 +528,18 @@ func _wheel_role_for(local_pos: Vector3) -> String:
 ## wheels sit at floor height, so a wheel inside the floor's own footprint
 ## would be poking straight through it instead of sitting beside it.
 ##
-## Nothing can go below the floor's own top surface (y = 0, same height
-## wheels rest at) minus this part's own ground_clearance: that's Ctrl
-## pushing a part down far enough to sink into/through the solid floor
-## instead of resting on it.
+## Non-wheel parts can't go below the floor's own top surface (y = 0)
+## minus their own ground_clearance: that's Ctrl pushing a part down far
+## enough to sink into/through the solid floor instead of resting on it.
+## Wheels get the mirrored rule instead — they can't go ABOVE y = 0: that's
+## Shift pushing a wheel up far enough to poke through the base from
+## below. Below y = 0 is wide open for wheels (however far a tall,
+## hull-shaped base needs them tucked under it).
 func _check_placement(category: String, part: PartDefinition, local_pos: Vector3, ignore_instance) -> bool:
-	if local_pos.y < part.ground_clearance:
+	if category == "wheels":
+		if local_pos.y > 0.0:
+			return false
+	elif local_pos.y < part.ground_clearance:
 		return false
 
 	var footprint: Vector2 = _base_part.wheel_footprint if category == "wheels" else _base_part.base_footprint
@@ -585,6 +632,14 @@ func _clear_tint(root: Node) -> void:
 		node.material_overlay = null
 	if root is GeometryInstance3D:
 		root.material_overlay = null
+
+## See _base_visual_nodes — only fades the base's own meshes.
+func _set_base_transparency(transparency: float) -> void:
+	for node in _base_visual_nodes:
+		if node is GeometryInstance3D:
+			node.transparency = transparency
+		for child in node.find_children("*", "GeometryInstance3D", true, false):
+			child.transparency = transparency
 
 func _blink_in(node: Node3D) -> void:
 	for i in range(BLINK_COUNT):

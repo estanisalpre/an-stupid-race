@@ -53,3 +53,8 @@ func _stabilize_landing(vehicle: RigidBody3D) -> void:
 		await get_tree().physics_frame
 		vehicle.linear_velocity = Vector3.ZERO
 		vehicle.angular_velocity = Vector3.ZERO
+
+	## Only now does a sudden velocity change actually mean "the vehicle hit
+	## something" instead of "the landing stabilizer is still forcing it".
+	var damage: VehicleDamageController = vehicle.get_node("DamageController")
+	damage.begin_monitoring()

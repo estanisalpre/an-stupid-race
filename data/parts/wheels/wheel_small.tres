@@ -11,3 +11,4 @@ category = "wheels"
 flavor_text = "Spins fast. Grips less."
 power_value = 1.5
 visual_scene = ExtResource("2")
+max_ride_height_boost = 0.0
