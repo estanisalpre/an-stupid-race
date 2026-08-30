@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/CreditsModal.gd" id="1_script"]
+
+[node name="CreditsModal" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 1
+script = ExtResource("1_script")
+
+[node name="Dim" type="ColorRect" parent="."]
+unique_name_in_owner = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+mouse_filter = 2
+
+[node name="Panel" type="Control" parent="."]
+unique_name_in_owner = true
+anchor_right = 1.0
+mouse_filter = 1
+
+[node name="PanelBg" type="ColorRect" parent="Panel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.05, 0.07, 1)
+mouse_filter = 2
+
+[node name="ClipArea" type="Control" parent="Panel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+clip_contents = true
+mouse_filter = 2
+
+[node name="Crawl" type="VBoxContainer" parent="Panel/ClipArea"]
+unique_name_in_owner = true
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_right = 300.0
+theme_override_constants/separation = 8
+
+[node name="CloseButton" type="Button" parent="Panel"]
+unique_name_in_owner = true
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_right = -20.0
+offset_top = 20.0
+offset_bottom = 60.0
+text = "✕ VOLVER"

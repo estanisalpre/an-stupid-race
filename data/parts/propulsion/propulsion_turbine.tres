@@ -11,3 +11,4 @@ category = "propulsion"
 flavor_text = "Spins fast. Sounds faster."
 power_value = 3.0
 visual_scene = ExtResource("2")
+ground_clearance = 1.475

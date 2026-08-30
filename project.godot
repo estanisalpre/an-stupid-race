@@ -24,6 +24,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 MatchState="*res://scripts/core/MatchState.gd"
 MusicManager="*res://scripts/core/MusicManager.gd"
+SettingsManager="*res://scripts/core/SettingsManager.gd"
 
 [display]
 

@@ -39,6 +39,14 @@ extends Resource
 ## real physics shape.
 @export_range(0.1, 2.0, 0.05) var placement_radius: float = 0.35
 
+## Not every model's origin sits at its own visual bottom (center-pivoted
+## models like an engine block or a turbine have half their mesh below
+## y = 0). This is how far below this part's own origin its geometry
+## reaches, so the Garage can lift it exactly enough to rest ON the floor
+## instead of sinking into it. 0.0 for a bottom-pivoted model (the common
+## case — most parts don't need this touched at all).
+@export var ground_clearance: float = 0.0
+
 ## Only meaningful for category == "base": XZ size (meters) of the
 ## placeholder area other parts can be dropped anywhere within, centered on
 ## the base's own origin.

@@ -1,0 +1,24 @@
+{
+  "sections": [
+    {
+      "title": "AN STUPID RACE",
+      "lines": ["Build stupid. Race anyway."]
+    },
+    {
+      "title": "DESARROLLO",
+      "lines": ["stan"]
+    },
+    {
+      "title": "HECHO CON",
+      "lines": [
+        "Godot Engine",
+        "Godot Easy Vehicle Physics (gevp)",
+        "por Dechode y Baron Wittman"
+      ]
+    },
+    {
+      "title": "GRACIAS POR JUGAR",
+      "lines": ["¿Se te salió una rueda?", "Bien hecho."]
+    }
+  ]
+}

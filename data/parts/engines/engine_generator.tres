@@ -11,3 +11,4 @@ category = "engines"
 flavor_text = "Technically makes power. Technically a vehicle problem now."
 power_value = 2.0
 visual_scene = ExtResource("2")
+ground_clearance = 0.6564

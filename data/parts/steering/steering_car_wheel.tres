@@ -11,3 +11,4 @@ category = "steering"
 flavor_text = "Boringly effective."
 power_value = 3.0
 visual_scene = ExtResource("2")
+ground_clearance = 0.052

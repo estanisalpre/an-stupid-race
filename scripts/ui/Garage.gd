@@ -127,6 +127,34 @@ func _place_base(part: PartDefinition) -> void:
 	_vehicle_root = part.visual_scene.instantiate()
 	_vehicle_anchor.add_child(_vehicle_root)
 	_blink_in(_vehicle_root)
+	_add_forward_arrow(part)
+
+## Free placement means nothing about a build inherently looks "front" or
+## "rear" — this paints an arrow on the base pointing local -Z (the
+## direction VehicleCamera.gd/_wheel_role_for both treat as forward) so the
+## player builds with orientation in mind instead of finding out only once
+## they're driving.
+func _add_forward_arrow(base_part: PartDefinition) -> void:
+	var length: float = maxf(base_part.base_footprint.y * 0.4, 0.6)
+	var half_width := length * 0.3
+
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	surface.set_normal(Vector3.UP)
+	surface.add_vertex(Vector3(0, 0, -length))
+	surface.add_vertex(Vector3(-half_width, 0, 0))
+	surface.add_vertex(Vector3(half_width, 0, 0))
+
+	var arrow_material := StandardMaterial3D.new()
+	arrow_material.albedo_color = Color(1.0, 0.85, 0.1)
+	arrow_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	arrow_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	surface.set_material(arrow_material)
+
+	var arrow := MeshInstance3D.new()
+	arrow.mesh = surface.commit()
+	arrow.position = Vector3(0, base_part.base_surface_height + 0.02, 0)
+	_vehicle_root.add_child(arrow)
 
 func _on_next_pressed() -> void:
 	if not _in_freeform:
@@ -197,11 +225,11 @@ func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
 		_drag_rotation_y = 0.0
 		_drag_height_offset = 0.0
 
-	var local_pos = _project_to_base(at_position, _rest_height_for(category))
+	var local_pos = _project_to_base(at_position, _rest_height_for(category, part))
 	if local_pos == null:
 		_clear_new_part_ghost()
 		return false
-	local_pos.y = _rest_height_for(category) + _drag_height_offset
+	local_pos.y = _rest_height_for(category, part) + _drag_height_offset
 
 	var valid := _check_placement(category, part, local_pos, null)
 	_update_new_part_ghost(category, part, local_pos, valid)
@@ -289,16 +317,20 @@ func _process(delta: float) -> void:
 	if rotate_dir == 0.0 and height_dir == 0.0:
 		return
 
-	_drag_rotation_y += rotate_dir * ROTATE_SPEED * delta
-	_drag_height_offset += height_dir * HEIGHT_SPEED * delta
-
-	var new_pos := instance.position
-	new_pos.y = _rest_height_for(category) + _drag_height_offset
-	instance.position = new_pos
-	instance.rotation.y = _drag_rotation_y
-
 	if part == null:
 		return
+
+	_drag_rotation_y += rotate_dir * ROTATE_SPEED * delta
+	_drag_height_offset += height_dir * HEIGHT_SPEED * delta
+	## Clamp right here (not just via _check_placement's red tint) so Ctrl
+	## physically stops the part at the floor's surface instead of letting
+	## it visibly sink through while merely turning red.
+	_drag_height_offset = maxf(_drag_height_offset, part.ground_clearance - _rest_height_for(category, part))
+
+	var new_pos := instance.position
+	new_pos.y = _rest_height_for(category, part) + _drag_height_offset
+	instance.position = new_pos
+	instance.rotation.y = _drag_rotation_y
 
 	var valid := _check_placement(category, part, new_pos, ignore_instance)
 	_tint_subtree(instance, valid)
@@ -344,15 +376,16 @@ func _try_begin_move(screen_pos: Vector2) -> void:
 		"original_rotation_y": entry.get("rotation_y", 0.0),
 	}
 	_drag_rotation_y = entry.get("rotation_y", 0.0)
-	_drag_height_offset = entry["position"].y - _rest_height_for(entry["category"])
+	_drag_height_offset = entry["position"].y - _rest_height_for(entry["category"], entry["part"])
 	mouse_default_cursor_shape = Control.CURSOR_DRAG
 
 func _update_move(screen_pos: Vector2) -> void:
 	var category: String = _moving["category"]
-	var local_pos = _project_to_base(screen_pos, _rest_height_for(category))
+	var part: PartDefinition = _moving["part"]
+	var local_pos = _project_to_base(screen_pos, _rest_height_for(category, part))
 	if local_pos == null:
 		return
-	local_pos.y = _rest_height_for(category) + _drag_height_offset
+	local_pos.y = _rest_height_for(category, part) + _drag_height_offset
 
 	var valid := _check_placement(category, _moving["part"], local_pos, _moving["instance"])
 	_moving["instance"].position = local_pos
@@ -422,8 +455,13 @@ func _project_to_base(screen_pos: Vector2, rest_height: float):
 		return null
 	return _vehicle_root.to_local(hit)
 
-func _rest_height_for(category: String) -> float:
-	return 0.0 if category == "wheels" else _base_part.base_surface_height
+## The height a part comes to rest at: the base's normal "table top", or
+## higher still if this specific part's own model needs more clearance to
+## keep its (possibly center-pivoted) mesh from sinking into the floor.
+func _rest_height_for(category: String, part: PartDefinition) -> float:
+	if category == "wheels":
+		return 0.0
+	return maxf(_base_part.base_surface_height, part.ground_clearance)
 
 func _wheel_role_for(local_pos: Vector3) -> String:
 	## Vehicle forward is local -Z (Godot's usual convention, and gevp's own
@@ -442,11 +480,30 @@ func _wheel_role_for(local_pos: Vector3) -> String:
 ## same wheel role), since that one's about to be swapped out anyway. Full
 ## 3D distance (not just flat XZ) so raising a part with Shift can lift it
 ## clear of something below it instead of staying blocked forever.
+##
+## Wheels get one extra rule: they can't land inside the base's own
+## footprint at all. Everything else rests ON TOP of the floor
+## (base_surface_height), so overlapping that area is the whole point — but
+## wheels sit at floor height, so a wheel inside the floor's own footprint
+## would be poking straight through it instead of sitting beside it.
+##
+## Nothing can go below the floor's own top surface (y = 0, same height
+## wheels rest at) minus this part's own ground_clearance: that's Ctrl
+## pushing a part down far enough to sink into/through the solid floor
+## instead of resting on it.
 func _check_placement(category: String, part: PartDefinition, local_pos: Vector3, ignore_instance) -> bool:
+	if local_pos.y < part.ground_clearance:
+		return false
+
 	var footprint: Vector2 = _base_part.wheel_footprint if category == "wheels" else _base_part.base_footprint
 	var half := footprint * 0.5
 	if abs(local_pos.x) > half.x or abs(local_pos.z) > half.y:
 		return false
+
+	if category == "wheels":
+		var base_half: Vector2 = _base_part.base_footprint * 0.5
+		if abs(local_pos.x) <= base_half.x and abs(local_pos.z) <= base_half.y:
+			return false
 
 	var replacing_id := ("wheel:%s" % _wheel_role_for(local_pos)) if category == "wheels" else category
 

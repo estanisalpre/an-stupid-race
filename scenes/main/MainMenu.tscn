@@ -15,26 +15,62 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 color = Color(0.08, 0.08, 0.1, 1)
 
-[node name="CenterBox" type="VBoxContainer" parent="." unique_id=1400108815]
+[node name="TitleLabel" type="Label" parent="."]
 layout_mode = 0
-anchor_left = 0.5
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 460.0
+offset_bottom = 90.0
+text = "AN STUPID RACE"
+
+[node name="MenuBox" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
 anchor_top = 0.5
-anchor_right = 0.5
 anchor_bottom = 0.5
+offset_left = -320.0
+offset_right = -60.0
+offset_top = -140.0
+offset_bottom = 140.0
 theme_override_constants/separation = 16
 
-[node name="TitleLabel" type="Label" parent="CenterBox" unique_id=1435580915]
-layout_mode = 2
-text = "AN STUPID RACE"
-horizontal_alignment = 1
-
-[node name="PlayButton" type="Button" parent="CenterBox" unique_id=174724645]
+[node name="PlayButton" type="Button" parent="MenuBox"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 48)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 text = "PLAY"
 
-[node name="DebugVehicleButton" type="Button" parent="CenterBox" unique_id=762420348]
+[node name="OptionsButton" type="Button" parent="MenuBox"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
+text = "OPTIONS"
+
+[node name="CreditsButton" type="Button" parent="MenuBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "CRÉDITOS"
+
+[node name="QuitButton" type="Button" parent="MenuBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "SALIR AL ESCRITORIO"
+
+[node name="DebugVehicleButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -50.0
+offset_right = 260.0
+offset_bottom = -10.0
 text = "DEBUG: VEHICLE TEST"
+
+[node name="ModalLayer" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 10
