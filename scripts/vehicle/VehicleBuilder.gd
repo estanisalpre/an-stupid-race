@@ -14,14 +14,19 @@ const WHEEL_RAY_CLEARANCE := 0.2
 const CHASSIS_COLLISION_SIZE := Vector3(4.8, 0.4, 3.7)
 const VEHICLE_CONTROLLER_SCENE := "res://addons/gevp/scenes/vehicle_controller.tscn"
 
-const WHEEL_SOCKET_TO_EXPORT := {
-	"WHEEL_SOCKET_FRONT_LEFT": "front_left_wheel",
-	"WHEEL_SOCKET_FRONT_RIGHT": "front_right_wheel",
-	"WHEEL_SOCKET_REAR_LEFT": "rear_left_wheel",
-	"WHEEL_SOCKET_REAR_RIGHT": "rear_right_wheel",
+const WHEEL_ROLE_TO_EXPORT := {
+	"FRONT_LEFT": "front_left_wheel",
+	"FRONT_RIGHT": "front_right_wheel",
+	"REAR_LEFT": "rear_left_wheel",
+	"REAR_RIGHT": "rear_right_wheel",
 }
 
-## selections: category String -> PartDefinition (same shape Garage.gd builds).
+## selections: category String -> {"part": PartDefinition, "position": Vector3
+## (local to the base, from the Garage's free placement), "rotation_y":
+## float}, except "base" (bare PartDefinition, it has no position/rotation of
+## its own) and "wheels" (itself a role String -> {part, position} Dictionary
+## — one entry per corner that got a wheel; each corner can hold a different
+## part; wheels don't rotate).
 ## Returns the VehicleController root, ready to add_child() into a scene.
 static func build(selections: Dictionary) -> Node3D:
 	var base_part: PartDefinition = selections.get("base")
@@ -38,15 +43,45 @@ static func build(selections: Dictionary) -> Node3D:
 	collision.shape = box
 	vehicle.add_child(collision)
 
-	var wheel_part: PartDefinition = selections.get("wheels")
-	if wheel_part != null:
-		for socket_name in WHEEL_SOCKET_TO_EXPORT:
-			_build_wheel(vehicle, base_instance, socket_name, wheel_part)
+	## gevp's Vehicle lazily recomputes and reassigns its own `inertia` on the
+	## first physics frame it can read one back from the physics server (see
+	## vehicle.gd: `if not vehicle_inertia: ... inertia = vehicle_inertia`).
+	## Reassigning a RigidBody3D's inertia mid-simulation like that is what
+	## was launching every freshly-built vehicle into the sky on frame 2 (a
+	## huge angular->linear velocity spike from the sudden discontinuity) —
+	## confirmed by isolating a bare RigidBody3D with the same collision box,
+	## which settles fine on its own. Pre-seeding vehicle_inertia with a
+	## same-ballpark box estimate (gevp's own solid-box formula, same
+	## inertia_multiplier) satisfies that `if not vehicle_inertia` guard so
+	## it never fires, while still giving gevp's stability-assist torque
+	## code (which reads vehicle_inertia directly) a sane, non-placeholder
+	## value instead of leaving it at Vector3.ZERO.
+	var box_mass := vehicle.vehicle_mass
+	var box_inertia := Vector3(
+		box_mass * (box.size.y * box.size.y + box.size.z * box.size.z) / 12.0,
+		box_mass * (box.size.x * box.size.x + box.size.z * box.size.z) / 12.0,
+		box_mass * (box.size.x * box.size.x + box.size.y * box.size.y) / 12.0,
+	)
+	vehicle.vehicle_inertia = box_inertia * vehicle.inertia_multiplier
+
+	var wheel_data: Dictionary = selections.get("wheels", {})
+	for role in WHEEL_ROLE_TO_EXPORT:
+		var entry: Dictionary = wheel_data.get(role, {})
+		var wheel_part: PartDefinition = entry.get("part")
+		if wheel_part != null:
+			_build_wheel(vehicle, role, wheel_part, entry.get("position", Vector3.ZERO))
 
 	for category in selections:
 		if category == "base" or category == "wheels":
 			continue
-		PartAttacher.attach(base_instance, category, selections[category])
+		var entry: Dictionary = selections[category]
+		var part: PartDefinition = entry.get("part")
+		if part == null or part.visual_scene == null:
+			continue
+		var instance: Node3D = part.visual_scene.instantiate()
+		base_instance.add_child(instance)
+		instance.position = entry.get("position", Vector3.ZERO)
+		instance.rotation.y = entry.get("rotation_y", 0.0)
 
 	var controller: Node3D = load(VEHICLE_CONTROLLER_SCENE).instantiate()
 	controller.add_child(vehicle)
@@ -54,14 +89,10 @@ static func build(selections: Dictionary) -> Node3D:
 	return controller
 
 
-static func _build_wheel(vehicle: Vehicle, base_instance: Node3D, socket_name: String, wheel_part: PartDefinition) -> void:
-	var socket := base_instance.find_child(socket_name, true, false)
-	if socket == null:
-		return
-
+static func _build_wheel(vehicle: Vehicle, role: String, wheel_part: PartDefinition, local_position: Vector3) -> void:
 	var wheel := Wheel.new()
-	wheel.name = socket_name
-	wheel.position = socket.position + Vector3(0, WHEEL_RAY_CLEARANCE, 0)
+	wheel.name = role
+	wheel.position = local_position + Vector3(0, WHEEL_RAY_CLEARANCE, 0)
 	vehicle.add_child(wheel)
 
 	var wheel_visual_anchor := Node3D.new()
@@ -73,7 +104,7 @@ static func _build_wheel(vehicle: Vehicle, base_instance: Node3D, socket_name: S
 		var visual: Node3D = wheel_part.visual_scene.instantiate()
 		wheel_visual_anchor.add_child(visual)
 
-	vehicle.set(WHEEL_SOCKET_TO_EXPORT[socket_name], wheel)
+	vehicle.set(WHEEL_ROLE_TO_EXPORT[role], wheel)
 
 
 static func _build_torque_curve() -> Curve:

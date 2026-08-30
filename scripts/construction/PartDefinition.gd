@@ -28,3 +28,30 @@ extends Resource
 ## Optional — null until real models exist. When null, placeholder UI
 ## (e.g. Garage) should just show display_name/flavor_text as text.
 @export var visual_scene: PackedScene = null
+
+## Optional small preview image for palette/inventory UI (e.g. the Garage's
+## draggable part chips). Null until real icons exist — UI should just show
+## display_name as text in that case, same as visual_scene.
+@export var icon: Texture2D = null
+
+## Arcade footprint radius (meters), used only for the Garage's placement
+## collision check (two placed parts can't have overlapping circles) — not a
+## real physics shape.
+@export_range(0.1, 2.0, 0.05) var placement_radius: float = 0.35
+
+## Only meaningful for category == "base": XZ size (meters) of the
+## placeholder area other parts can be dropped anywhere within, centered on
+## the base's own origin.
+@export var base_footprint: Vector2 = Vector2(4.0, 3.2)
+
+## Only meaningful for category == "base": local Y offset from the base's
+## origin where dropped parts come to rest (its "table top" height). Wheels
+## ignore this and always rest at the base's own floor level (y = 0).
+@export var base_surface_height: float = 0.2
+
+## Only meaningful for category == "base": XZ size (meters) of the area
+## wheels specifically are allowed to be placed within. Separate from (and
+## normally wider than) base_footprint — a wheel stance wider than the
+## base's own visual footprint is a completely normal thing to want, so
+## wheels ignore base_footprint entirely and use this instead.
+@export var wheel_footprint: Vector2 = Vector2(6.0, 3.6)

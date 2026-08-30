@@ -31,36 +31,27 @@ Nada de optimización prematura ni sobre-arquitectura, y nada de backend antes d
 LOBBY → BUILD (5 min) → TEST (1 min) → MODIFY (1 min) → LOCK → RACE → RESULTADOS → siguiente ronda
 ```
 
-- **Build**: drag & drop de piezas sobre un chassis; las piezas se auto-ajustan a sockets compatibles. Nada de posicionamiento manual con coordenadas 3D.
+- **Build**: drag & drop de piezas sobre el placeholder de la base; cada pieza queda exactamente donde el jugador la suelta (verde = válido, rojo = fuera del área o pisando otra pieza), no en una posición predefinida.
 - **Test**: 1 min en una pista chica para descubrir si el vehículo realmente funciona.
 - **Modify**: 1 min de cambios de emergencia de vuelta en el taller.
 - **Lock**: el vehículo queda congelado, no se puede editar más durante la carrera.
 - **Race**: pista arcade llena de obstáculos y caos; se espera daño, pérdida de piezas, vuelcos, explosiones.
 - **Resultados**: no solo 1ro/2do/3ro — incluir premios graciosos (Most Stupid Vehicle, Biggest Explosion, Lost a Wheel, Longest Jump, Worst Engineering, Best Banana, etc).
 
-## Sistema de construcción / sockets
+## Sistema de construcción / colocación libre
 
-Vehículo = piezas modulares conectadas a sockets nombrados en un chassis (base):
+Vehículo = piezas modulares colocadas libremente sobre el área de la base (chassis), no conectadas a sockets fijos. La base define:
 
-```
-Chassis (Base)
-├── ENGINE_SOCKET
-├── STEERING_SOCKET
-├── SEAT_SOCKET
-├── BRAKE_SOCKET
-├── PROPULSION_SOCKET
-├── SUSPENSION_SOCKET
-├── WHEEL_SOCKET_FRONT_LEFT / FRONT_RIGHT / REAR_LEFT / REAR_RIGHT
-├── BODY_SOCKET
-└── ACCESSORY_SOCKET[]
-```
+- Un **placeholder** (`base_footprint`, tamaño XZ en metros centrado en el origen de la base): el área donde se puede soltar cualquier pieza.
+- Una **altura de apoyo** (`base_surface_height`): la altura Y donde las piezas quedan paradas (excepto las ruedas, que siempre van al nivel del piso, y = 0).
 
-`BRAKE_SOCKET` y `SUSPENSION_SOCKET` son módulos globales (afectan las 4 ruedas por igual) para mantener esto simple — no per-wheel salvo que el gameplay lo pida más adelante.
+El jugador arrastra cada pieza y la suelta exactamente donde quiere dentro de ese placeholder — nada se auto-ajusta a una posición predefinida. Mientras arrastra, la pieza (o su fantasma, si viene de la paleta) se previsualiza en **verde** si el lugar es válido o en **rojo** si está fuera del placeholder o pisando otra pieza ya colocada; soltar solo funciona sobre verde. Las piezas ya colocadas se pueden volver a tomar y mover las veces que haga falta.
 
-- Las piezas son **data-driven** (Godot `Resource` / `.tres`), no hardcodeadas por pieza en el código de gameplay. Un recurso `PartDefinition` guarda: id, display_name, category, mass, durability, engine_power, torque, grip, drag, size, attachment_types, visual_scene, physics_properties, rarity, y un texto de personalidad/flavor.
+Caso especial: las **ruedas**. El rig de físicas (`gevp`) necesita saber cuál es delantera-izquierda/derecha y trasera-izquierda/derecha. Ese rol no viene de un socket fijo — se infiere del cuadrante donde cayó la rueda (signo de X/Z relativo al centro de la base), así que la libertad de "la pongo donde yo quiera" se mantiene incluso para ruedas.
+
+- Las piezas son **data-driven** (Godot `Resource` / `.tres`), no hardcodeadas por pieza en el código de gameplay. Un recurso `PartDefinition` guarda: id, display_name, category, mass, durability, engine_power, torque, grip, drag, icon, placement_radius (radio arcade usado solo para chequear colisión entre piezas colocadas), y para piezas `base`: base_footprint/base_surface_height. También guarda visual_scene y un texto de personalidad/flavor.
 - Agregar una pieza nueva debería ser sobre todo agregar datos + un modelo, no código nuevo. Ver [ASSET_PIPELINE.md](ASSET_PIPELINE.md) para el convenio exacto de carpetas al bajar un asset nuevo.
-- Los tipos de conexión (ej. `BODY_TOP`, `BODY_FRONT`, `BODY_REAR`, `ENGINE`, `STEERING`, `SEAT`, `BRAKE`, `PROPULSION`, `SUSPENSION`, `WHEEL`, `ACCESSORY`) determinan compatibilidad de sockets. Esto le da al jugador la *sensación* de libertad total mientras la implementación se mantiene acotada y manejable.
-- Arrastrar cerca de un socket compatible → detectar compatibilidad → preview → auto ajustar posición/rotación → soltar para conectar.
+- La colisión entre piezas es un chequeo arcade simple (círculo vs. círculo con `placement_radius`), no física real — no hace falta un `CollisionShape3D` por pieza para esto.
 - Cada pieza tiene además una línea de **personalidad** (texto con voz propia, ej. "It's a banana. We don't know why it works as a body either.") — no solo stats. Ver [PARTS_CATALOG.md](PARTS_CATALOG.md).
 
 ### Categorías de piezas
@@ -151,9 +142,9 @@ Estado actual real (revisar antes de asumir que una fase no empezó):
 - `addons/gevp` — addon de física de vehículos (raycar, MIT) instalado como reemplazo candidato del controller propio; todavía no integrado en `Main.tscn`. Trae sus propios inputs (`Throttle`, `Brakes`, `Steer Left/Right`, `Handbrake`, etc., ya agregados al Input Map) y requiere `physics/common/physics_ticks_per_second=120` (ya seteado).
 - `addons/godot_ai` — servidor MCP embebido en el editor, conectado como servidor MCP `godot-ai`.
 - **Flujo de arranque actual**: `run/main_scene` apunta a `scenes/main/MainMenu.tscn` (no a `Main.tscn`). Flujo: `MainMenu` (botón PLAY, más un botón "DEBUG: VEHICLE TEST" que carga `Main.tscn` directo) → `Loading` (sortea 8 de los 100 containers) → `ContainerSelect` (8 containers ciegos, 20s para elegir uno, auto-pick random si se acaba el tiempo) → `Garage`. Scripts en `scripts/ui/{MainMenu,LoadingScreen,ContainerSelect,Garage}.gd`.
-- **`Garage` es un wizard de armado guiado**, no free drag&drop todavía: recorre las categorías del container elegido una por una ("SELECT YOUR WHEELS" → elegís entre las opciones que trajo el container → aparece en el vehículo con un parpadeo tipo teletransporte → flecha "NEXT" → siguiente categoría), en orden `base → wheels → steering → seats → engines → propulsion → brakes → bodies → suspension → accessories` (salta las categorías que el container no trajo). Elegir un tipo de rueda llena las 4 esquinas automáticamente. Al terminar muestra "BUILD COMPLETE." — no hay a dónde ir todavía (no existe Test/Race).
-- **Primer uso real del sistema de sockets**: `prefabs/parts/base/base_wooden_floor.tscn` tiene 12 `Marker3D` nombrados igual que el diagrama de sockets de más abajo (`ENGINE_SOCKET`, `WHEEL_SOCKET_FRONT_LEFT`, etc. — ver el prefab para las posiciones exactas). `scripts/construction/VehicleSockets.gd` mapea cada categoría al/los socket(s) donde parentear su pieza (`scripts/construction/PartAttacher.gd` hace el attach real, compartido entre el Garage y el vehículo manejable). Toda futura pieza de `base` con asset real necesita estos mismos 12 markers para que el wizard funcione con ella.
-- **El último paso del wizard dice FINISH** (en vez de "NEXT ->") y arma un vehículo **manejable de verdad**: `scripts/vehicle/VehicleBuilder.gd` construye en runtime un `Vehicle`/`Wheel` del addon `gevp` (RigidBody3D + 4 RayCast3D) a partir de las piezas elegidas, usando los mismos sockets del base para ubicar las ruedas, y lo suelta en `scenes/race/RaceTest.tscn` (instancia `scenes/world/TestTrack.tscn` en su `SpawnPoint`, cámara y HUD reusados de Fase 1). Simplificación deliberada: solo el radio de rueda sale de la pieza elegida — el resto de las stats de `Vehicle` (motor, steering, drivetrain) quedan en los defaults de fábrica de `gevp`; conectar `PartDefinition.engine_power/grip/etc.` de verdad es trabajo futuro, no de este pase.
+- **`Garage` es colocación libre, no un wizard paso-a-paso**: primero se elige la `base` por click (define el placeholder y ancla todo lo demás), después todas las piezas del container elegido aparecen juntas como fichas arrastrables (`scripts/ui/PartDragChip.gd`) — el jugador las suelta donde quiera sobre la base. `scripts/ui/Garage.gd` hace el raycast cámara→plano-a-la-altura-de-apoyo para saber dónde cayó cada drop, chequea colisión circular (`PartDefinition.placement_radius`) contra lo ya colocado, tiñe de verde/rojo en tiempo real (`material_overlay`, no destructivo), y permite volver a agarrar y mover cualquier pieza ya puesta. Categorías no-rueda: una sola pieza activa por categoría (soltar otra reemplaza la anterior). Ruedas: hasta 4, rol delantera/trasera-izq/der inferido por cuadrante, no por socket. FINISH se habilita solo con las categorías obligatorias completas (las 4 ruedas incluidas).
+- **`VehicleBuilder.gd`** arma el vehículo **manejable de verdad** a partir de lo que se coloca en el Garage: reconstruye un `Vehicle`/`Wheel` del addon `gevp` (RigidBody3D + 4 RayCast3D) usando las posiciones exactas elegidas (no sockets), y lo suelta en `scenes/race/RaceTest.tscn` (instancia `scenes/world/TestTrack.tscn` en su `SpawnPoint`, cámara y HUD reusados de Fase 1). Simplificación deliberada: solo el radio de rueda sale de la pieza elegida — el resto de las stats de `Vehicle` (motor, steering, drivetrain) quedan en los defaults de fábrica de `gevp`; conectar `PartDefinition.engine_power/grip/etc.` de verdad es trabajo futuro, no de este pase.
+- **Los 12 `Marker3D` de `base_wooden_floor.tscn` (`ENGINE_SOCKET`, `WHEEL_SOCKET_FRONT_LEFT`, etc.) ya no los usa ningún script** — quedaron del sistema de sockets fijos, reemplazado por el placeholder + colisión libre de arriba. `VehicleSockets.gd` y `PartAttacher.gd` se borraron. Los markers en el prefab son inofensivos pero ya no hace falta replicarlos en piezas `base` nuevas (ver [ASSET_PIPELINE.md](ASSET_PIPELINE.md) actualizado).
 - `scripts/ui/DebugHUD.gd` tipa su referencia de vehículo como `RigidBody3D` (no `VehicleBody3D`) a propósito, para servir tanto al controller de Fase 1 (`VehicleBody3D extends RigidBody3D`) como al `Vehicle` de `gevp`.
 - **Capa de datos de piezas (arranque mínimo de Fase 2)**: `scripts/construction/{PartCategories,PartDefinition,ContainerDefinition,ContainerPoolGenerator}.gd`. ~39 `PartDefinition` placeholder en `data/parts/<categoría>/` (sin modelo/`visual_scene` todavía) y **100 `ContainerDefinition` balanceados** ya generados en `data/containers/pool/` (scores 23.4–27.75, media 25.46 — dentro de la banda ±10% buscada). Ver [PARTS_CATALOG.md](PARTS_CATALOG.md) (sección "pool de piezas por partida") y [ASSET_PIPELINE.md](ASSET_PIPELINE.md).
 - **Autoload `MatchState`** (`scripts/core/MatchState.gd`) — guarda `containers_in_play` (los 8 sorteados) y `player_container` (el elegido). Ojo: los scripts de UI lo referencian vía `get_node("/root/MatchState")` en vez del identificador global `MatchState` directo — en esta sesión, agregar el autoload a través de la tool MCP `autoload_manage` no refrescó el análisis estático de GDScript del editor ya abierto (seguía tirando "Identifier not found: MatchState" aunque el autoload estaba bien registrado en `project.godot`). `get_node()` evita depender de eso. Si en una sesión futura con el editor recién abierto el identificador global `MatchState` sí resuelve bien, se puede simplificar a la forma directa.

@@ -73,6 +73,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_j3g5m")
 
 [node name="PromptLabel" type="Label" parent="." unique_id=1897014966]
@@ -87,7 +89,7 @@ text = "YOUR GARAGE"
 horizontal_alignment = 1
 
 [node name="PreviewCamera" type="Camera3D" parent="." unique_id=1375128712]
-transform = Transform3D(0.7360971, -0.16489716, 0.65648305, 0, 0.96987206, 0.24361502, -0.67687595, -0.17932431, 0.71391994, 3.9518912, 2.1155558, 3.0524445)
+transform = Transform3D(0.7973052, -0.14506735, 0.5858838, -0.011811683, 0.9667513, 0.25544578, -0.6034607, -0.21058853, 0.76908237, 3.3938076, 2.1155558, 4.110996)
 current = true
 script = ExtResource("2_gchpb")
 

@@ -9,7 +9,7 @@ Una pieza jugable se arma en 3 capas separadas. Cada una vive en su propia carpe
 ```
 assets/models/parts/<categoría>/<part_id>/   ← 1. asset crudo (mesh + texturas propias)
 data/parts/<categoría>/<part_id>.tres        ← 2. PartDefinition (stats + metadata)
-prefabs/parts/<categoría>/<part_id>.tscn     ← 3. escena instanciable (mesh + colisión + sockets)
+prefabs/parts/<categoría>/<part_id>.tscn     ← 3. escena instanciable (mesh + colisión)
 ```
 
 `<categoría>` es una de: `base`, `wheels`, `steering`, `seats`, `engines`, `propulsion`, `brakes`, `bodies`, `suspension`, `accessories`.
@@ -30,16 +30,16 @@ Ningún gameplay code debería hardcodear valores de una pieza específica — t
 
 ### 3. Prefab instanciable — `prefabs/parts/<categoría>/<part_id>.tscn`
 
-La escena que realmente se instancia en el vehículo: el `MeshInstance3D` del modelo (instanciado desde la capa 1), su `CollisionShape3D`, y el/los `Marker3D` que definen dónde conecta con otros sockets si esta pieza también expone sockets propios (ej. una Base expone `WHEEL_SOCKET_*`, `ENGINE_SOCKET`, etc.; una pieza simple como una rueda no expone sockets propios).
+La escena que realmente se instancia en el vehículo: el `MeshInstance3D` del modelo (instanciado desde la capa 1) y, si corresponde, su `CollisionShape3D`.
 
-Referencia real: `prefabs/parts/base/base_wooden_floor.tscn` ya tiene los 12 `Marker3D` de socket (ver diagrama de sockets en CLAUDE.md). Cualquier pieza nueva de categoría `base` necesita los mismos 12 markers, con los mismos nombres exactos, para que el wizard de armado del Garage (`scripts/ui/Garage.gd` + `scripts/construction/VehicleSockets.gd`) sepa dónde parentear el resto de las piezas.
+No hace falta agregar `Marker3D` de sockets: la colocación en el Garage es libre (ver "Sistema de construcción / colocación libre" en CLAUDE.md), no por sockets fijos. Para una pieza nueva de categoría `base`, lo que sí hay que ajustar en su `PartDefinition` (capa 2) es `base_footprint` (tamaño XZ del área donde se puede soltar piezas) y `base_surface_height` (altura donde quedan paradas) para que calcen con el modelo. `prefabs/parts/base/base_wooden_floor.tscn` todavía tiene 12 `Marker3D` de un sistema de sockets anterior — quedaron ahí sin uso, no hace falta replicarlos en bases nuevas.
 
 ## Pasos para agregar una pieza nueva
 
 1. Elegí la categoría y el `part_id` (snake_case, coherente con lo ya existente).
 2. Bajá el asset a `assets/models/parts/<categoría>/<part_id>/`.
-3. Creá el prefab en `prefabs/parts/<categoría>/<part_id>.tscn`: instanciá el modelo, agregale colisión, agregá los `Marker3D` de sockets si corresponde.
-4. Creá el `.tres` en `data/parts/<categoría>/<part_id>.tres` con las stats y el `flavor_text`, apuntando al prefab del paso 3.
+3. Creá el prefab en `prefabs/parts/<categoría>/<part_id>.tscn`: instanciá el modelo, agregale colisión.
+4. Creá el `.tres` en `data/parts/<categoría>/<part_id>.tres` con las stats y el `flavor_text`, apuntando al prefab del paso 3. Si la pieza es de categoría `base`, ajustá también `base_footprint`/`base_surface_height` para que calcen con el modelo.
 5. Listo — el sistema de inventario/taller (Fase 2) descubre piezas escaneando `data/parts/`, no hace falta tocar código de gameplay.
 
 ## Otras carpetas de `assets/`

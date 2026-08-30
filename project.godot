@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="AN STUPID RACE"
 config/description="Build stupid. Race anyway."
-run/main_scene="res://scenes/main/MainMenu.tscn"
+run/main_scene="res://scenes/main/BootSplash.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
