@@ -12,15 +12,19 @@ const SEATS := "seats"
 const ENGINES := "engines"
 const PROPULSION := "propulsion"
 const BRAKES := "brakes"
+const FUEL := "fuel"
 const BODIES := "bodies"
 const SUSPENSION := "suspension"
 const ACCESSORIES := "accessories"
 
 ## Categories that must be present for a vehicle to be buildable at all.
-const MANDATORY: Array[String] = [BASE, WHEELS, STEERING, SEATS, ENGINES, PROPULSION, BRAKES]
+## FUEL always resolves to the same single gas_tank part (see data/parts/fuel)
+## — it's still a real drag-and-drop step, not a hidden default like BRAKES,
+## because every vehicle needs a tank to actually carry fuel for FuelSystem.
+const MANDATORY: Array[String] = [BASE, WHEELS, STEERING, SEATS, ENGINES, PROPULSION, BRAKES, FUEL]
 
 ## Categories that change behavior/look but aren't required to build.
 const SECONDARY: Array[String] = [BODIES, SUSPENSION, ACCESSORIES]
 
 ## All categories, mandatory first.
-const ALL: Array[String] = [BASE, WHEELS, STEERING, SEATS, ENGINES, PROPULSION, BRAKES, BODIES, SUSPENSION, ACCESSORIES]
+const ALL: Array[String] = [BASE, WHEELS, STEERING, SEATS, ENGINES, PROPULSION, BRAKES, FUEL, BODIES, SUSPENSION, ACCESSORIES]

@@ -9,3 +9,4 @@ display_name = "Joystick"
 category = "steering"
 flavor_text = "Precision: questionable."
 power_value = 1.5
+mass = 2.0

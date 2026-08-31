@@ -12,3 +12,7 @@ flavor_text = "Spins fast. Sounds faster."
 power_value = 3.0
 visual_scene = ExtResource("2")
 ground_clearance = 1.475
+mass = 25.0
+boost_force = 11500.0
+boost_duration = 2.0
+fuel_consumption = 1.5

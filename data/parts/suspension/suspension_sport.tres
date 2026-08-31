@@ -9,3 +9,5 @@ display_name = "Sport Suspension"
 category = "suspension"
 flavor_text = "Stiff, sharp, unforgiving."
 power_value = 3.0
+mass = 20.0
+suspension_stiffness = 2.2

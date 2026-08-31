@@ -9,3 +9,7 @@ display_name = "Propeller"
 category = "propulsion"
 flavor_text = "Progressive thrust. Progressively loud."
 power_value = 2.5
+mass = 12.0
+boost_force = 15.0
+boost_duration = 3.0
+fuel_consumption = 0.6

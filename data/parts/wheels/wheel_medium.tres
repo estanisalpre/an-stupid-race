@@ -12,3 +12,7 @@ flavor_text = "The compromise nobody's proud of."
 power_value = 2.5
 visual_scene = ExtResource("2")
 max_ride_height_boost = 0.03
+mass = 15.0
+wheel_accel_0_100_seconds = 6.0
+wheel_top_speed_kmh = 120.0
+grip = 1.0

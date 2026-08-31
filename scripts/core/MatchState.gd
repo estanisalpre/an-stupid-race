@@ -11,3 +11,10 @@ var player_container: ContainerDefinition = null
 
 ## The parts the player picked in the Garage build wizard, category -> PartDefinition.
 var chosen_parts: Dictionary = {}
+
+## Which track RaceTest.gd loads. Normal Garage -> FINISH play always uses the
+## real obstacle-laden TestTrack; MainMenu's "DEBUG: VEHICLE TEST" points this
+## at TuningTrack instead (long, flat, no obstacles) for iterating on part
+## stats without the track getting in the way. Reset to the default on every
+## normal PLAY so a leftover debug session never leaks into it.
+var track_scene_path: String = "res://scenes/world/TestTrack.tscn"

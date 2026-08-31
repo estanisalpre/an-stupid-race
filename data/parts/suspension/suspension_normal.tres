@@ -9,3 +9,5 @@ display_name = "Normal Suspension"
 category = "suspension"
 flavor_text = "Does what suspension does."
 power_value = 2.5
+mass = 15.0
+suspension_stiffness = 1.0

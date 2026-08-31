@@ -9,3 +9,5 @@ display_name = "Bicycle Brake"
 category = "brakes"
 flavor_text = "Technically a brake."
 power_value = 1.5
+mass = 2.0
+brake_force = 1500.0

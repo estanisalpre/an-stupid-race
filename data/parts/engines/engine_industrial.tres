@@ -9,3 +9,7 @@ display_name = "Industrial Engine"
 category = "engines"
 flavor_text = "Overkill, and proud of it."
 power_value = 4.0
+mass = 180.0
+engine_power = 90.0
+torque = 140.0
+fuel_consumption = 2.5

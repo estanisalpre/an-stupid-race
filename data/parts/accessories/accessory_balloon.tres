@@ -9,3 +9,4 @@ display_name = "Party Balloon"
 category = "accessories"
 flavor_text = "Purely for style."
 power_value = 0.5
+mass = 0.0

@@ -32,6 +32,7 @@ const DEBUG_PART_OFFSETS := {
 	"seats": Vector2(0.0, -0.3),
 	"engines": Vector2(0.0, 0.6),
 	"propulsion": Vector2(0.0, 1.3),
+	"fuel": Vector2(0.0, 1.9),
 	"bodies": Vector2(0.0, 0.0),
 	"suspension": Vector2(1.5, 0.0),
 	"accessories": Vector2(-1.5, 0.0),
@@ -45,6 +46,11 @@ const DEBUG_PART_OFFSETS := {
 @onready var _modal_layer: CanvasLayer = %ModalLayer
 
 func _ready() -> void:
+	## Defensive: VehicleCamera captures the mouse during a race (for
+	## look-around) and only releases it on ESC — if the player somehow
+	## lands back here without pressing that, the menu buttons would be
+	## unclickable with a hidden cursor.
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_play_button.pressed.connect(_on_play_pressed)
 	_options_button.pressed.connect(_on_options_pressed)
 	_credits_button.pressed.connect(_on_credits_pressed)
@@ -53,6 +59,10 @@ func _ready() -> void:
 	get_node("/root/MusicManager").play_menu()
 
 func _on_play_pressed() -> void:
+	## Undoes any leftover DEBUG: VEHICLE TEST track override (see
+	## _on_debug_vehicle_pressed) so a real match never lands on the tuning
+	## track by accident.
+	get_node("/root/MatchState").track_scene_path = "res://scenes/world/TestTrack.tscn"
 	get_tree().change_scene_to_file("res://scenes/main/Loading.tscn")
 
 func _on_options_pressed() -> void:
@@ -99,6 +109,12 @@ func _on_debug_vehicle_pressed() -> void:
 
 	get_node("/root/MatchState").player_container = container
 	get_node("/root/MatchState").chosen_parts = selections
+	## Long, flat, zero obstacles — see scenes/world/TuningTrack.tscn — so
+	## tweaking a part's stats (mass, engine_power, wheel_top_speed_kmh, drag,
+	## the AccelerationCurve/VehiclePerformanceFormulas constants...) and
+	## re-testing means editing a number and hitting Play again, not fighting
+	## speed bumps just to see a straight-line result.
+	get_node("/root/MatchState").track_scene_path = "res://scenes/world/TuningTrack.tscn"
 	get_tree().change_scene_to_file(RACE_TEST_SCENE)
 
 ## Prefers a modeled part from the whole catalog (a single container's draw

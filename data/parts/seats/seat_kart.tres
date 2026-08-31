@@ -9,3 +9,5 @@ display_name = "Kart Seat"
 category = "seats"
 flavor_text = "Made for this. Somehow."
 power_value = 3.0
+mass = 8.0
+durability = 10.0

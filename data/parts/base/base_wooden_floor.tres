@@ -11,3 +11,4 @@ category = "base"
 flavor_text = "The classic. Splinters included."
 power_value = 1.5
 visual_scene = ExtResource("2")
+mass = 60.0

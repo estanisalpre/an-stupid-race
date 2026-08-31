@@ -9,3 +9,4 @@ display_name = "Horn"
 category = "accessories"
 flavor_text = "Honk if you're about to crash."
 power_value = 1.0
+mass = 0.0

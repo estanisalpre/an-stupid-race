@@ -9,3 +9,4 @@ display_name = "Shopping Cart"
 category = "base"
 flavor_text = "Perfectly reasonable."
 power_value = 2.0
+mass = 25.0

@@ -19,6 +19,7 @@ extends Resource
 @export var engines: Array[PartDefinition] = []
 @export var propulsion: Array[PartDefinition] = []
 @export var brakes: Array[PartDefinition] = []
+@export var fuel: Array[PartDefinition] = []
 @export var bodies: Array[PartDefinition] = []
 @export var suspension: Array[PartDefinition] = []
 @export var accessories: Array[PartDefinition] = []
@@ -33,6 +34,7 @@ func get_parts(category: String) -> Array[PartDefinition]:
 		PartCategories.ENGINES: return engines
 		PartCategories.PROPULSION: return propulsion
 		PartCategories.BRAKES: return brakes
+		PartCategories.FUEL: return fuel
 		PartCategories.BODIES: return bodies
 		PartCategories.SUSPENSION: return suspension
 		PartCategories.ACCESSORIES: return accessories
@@ -48,6 +50,7 @@ func set_parts(category: String, parts: Array[PartDefinition]) -> void:
 		PartCategories.ENGINES: engines = parts
 		PartCategories.PROPULSION: propulsion = parts
 		PartCategories.BRAKES: brakes = parts
+		PartCategories.FUEL: fuel = parts
 		PartCategories.BODIES: bodies = parts
 		PartCategories.SUSPENSION: suspension = parts
 		PartCategories.ACCESSORIES: accessories = parts

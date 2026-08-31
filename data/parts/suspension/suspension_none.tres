@@ -9,3 +9,5 @@ display_name = "No Suspension"
 category = "suspension"
 flavor_text = "You'll feel everything."
 power_value = 1.0
+mass = 1.0
+suspension_stiffness = 3.0

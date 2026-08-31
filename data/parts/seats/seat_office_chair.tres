@@ -11,3 +11,5 @@ category = "seats"
 flavor_text = "Ergonomically designed. Aerodynamically... not so much."
 power_value = 2.0
 visual_scene = ExtResource("2")
+durability = 10.0
+mass = 10.0

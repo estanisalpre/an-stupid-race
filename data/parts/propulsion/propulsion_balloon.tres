@@ -9,3 +9,7 @@ display_name = "Balloon"
 category = "propulsion"
 flavor_text = "Barely any thrust. Makes everything lighter though."
 power_value = 1.0
+mass = -3.0
+boost_force = 2.0
+boost_duration = 5.0
+fuel_consumption = 0.0

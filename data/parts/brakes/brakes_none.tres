@@ -9,3 +9,5 @@ display_name = "No Brakes"
 category = "brakes"
 flavor_text = "Good luck."
 power_value = 0.2
+mass = 0.0
+brake_force = 0.0

@@ -1,44 +1,50 @@
-[gd_resource type="Resource" script_class="ContainerDefinition" format=3 uid="uid://wfl65n1rrlsh"]
+[gd_resource type="Resource" script_class="ContainerDefinition" format=3]
 
-[ext_resource type="Script" uid="uid://ctvusisw2swxk" path="res://scripts/construction/PartDefinition.gd" id="1_obvij"]
-[ext_resource type="Resource" path="res://data/parts/accessories/accessory_giant_spoiler.tres" id="2_vn2ak"]
-[ext_resource type="Resource" path="res://data/parts/base/base_industrial_platform.tres" id="3_awhva"]
-[ext_resource type="Resource" path="res://data/parts/base/base_wooden_floor.tres" id="4_f5qph"]
-[ext_resource type="Resource" path="res://data/parts/base/base_shopping_cart.tres" id="5_7crby"]
-[ext_resource type="Resource" path="res://data/parts/base/base_skateboard.tres" id="6_fg87b"]
-[ext_resource type="Resource" path="res://data/parts/bodies/body_cardboard_box.tres" id="7_57k0o"]
-[ext_resource type="Resource" path="res://data/parts/bodies/body_another_car.tres" id="8_nbyse"]
-[ext_resource type="Resource" path="res://data/parts/brakes/brakes_bicycle.tres" id="9_8dcnh"]
-[ext_resource type="Resource" path="res://data/parts/brakes/brakes_anchor.tres" id="10_4kfml"]
-[ext_resource type="Resource" path="res://data/parts/brakes/brakes_disc.tres" id="11_smw88"]
-[ext_resource type="Resource" path="res://data/parts/engines/engine_kart.tres" id="12_hvxhy"]
-[ext_resource type="Resource" path="res://data/parts/engines/engine_lawnmower.tres" id="13_4y628"]
-[ext_resource type="Resource" path="res://data/parts/engines/engine_mystery.tres" id="14_0jeli"]
-[ext_resource type="Resource" path="res://data/parts/propulsion/propulsion_propeller.tres" id="15_ikpyo"]
-[ext_resource type="Resource" path="res://data/parts/propulsion/propulsion_balloon.tres" id="16_uqqx8"]
-[ext_resource type="Resource" path="res://data/parts/propulsion/propulsion_small_rocket.tres" id="17_6sc3v"]
-[ext_resource type="Resource" path="res://data/parts/propulsion/propulsion_normal_exhaust.tres" id="18_rvgxw"]
-[ext_resource type="Script" uid="uid://th3s2fm4ruhd" path="res://scripts/construction/ContainerDefinition.gd" id="19_0b0md"]
-[ext_resource type="Resource" path="res://data/parts/seats/seat_kart.tres" id="20_76xau"]
-[ext_resource type="Resource" path="res://data/parts/seats/seat_toilet.tres" id="21_yequ6"]
-[ext_resource type="Resource" path="res://data/parts/seats/seat_sofa.tres" id="22_qyyc0"]
-[ext_resource type="Resource" path="res://data/parts/steering/steering_banana.tres" id="23_ge18y"]
-[ext_resource type="Resource" path="res://data/parts/steering/steering_joystick.tres" id="24_4eegl"]
-[ext_resource type="Resource" path="res://data/parts/steering/steering_bicycle_handlebar.tres" id="25_ea5ef"]
-[ext_resource type="Resource" path="res://data/parts/wheels/wheel_medium.tres" id="26_r3ria"]
-[ext_resource type="Resource" path="res://data/parts/wheels/wheel_big.tres" id="27_avsk8"]
-[ext_resource type="Resource" path="res://data/parts/wheels/wheel_small.tres" id="28_7f6oc"]
+[ext_resource type="Script" path="res://scripts/construction/PartDefinition.gd" id="1_fg87b"]
+[ext_resource type="Resource" path="res://data/parts/base/base_industrial_platform.tres" id="2_57k0o"]
+[ext_resource type="Resource" path="res://data/parts/base/base_wooden_floor.tres" id="3_nbyse"]
+[ext_resource type="Resource" path="res://data/parts/base/base_shopping_cart.tres" id="4_8dcnh"]
+[ext_resource type="Resource" path="res://data/parts/base/base_skateboard.tres" id="5_4kfml"]
+[ext_resource type="Resource" path="res://data/parts/bodies/body_watermelon.tres" id="6_smw88"]
+[ext_resource type="Resource" path="res://data/parts/bodies/body_another_car.tres" id="7_hvxhy"]
+[ext_resource type="Resource" path="res://data/parts/brakes/brakes_none.tres" id="8_4y628"]
+[ext_resource type="Resource" path="res://data/parts/brakes/brakes_disc.tres" id="9_0jeli"]
+[ext_resource type="Resource" path="res://data/parts/brakes/brakes_bicycle.tres" id="10_ikpyo"]
+[ext_resource type="Resource" path="res://data/parts/brakes/brakes_anchor.tres" id="11_uqqx8"]
+[ext_resource type="Resource" path="res://data/parts/engines/engine_generator.tres" id="12_6sc3v"]
+[ext_resource type="Resource" path="res://data/parts/engines/engine_kart.tres" id="13_rvgxw"]
+[ext_resource type="Resource" path="res://data/parts/engines/engine_lawnmower.tres" id="14_0b0md"]
+[ext_resource type="Resource" path="res://data/parts/engines/engine_industrial.tres" id="15_76xau"]
+[ext_resource type="Resource" path="res://data/parts/engines/engine_mystery.tres" id="16_yequ6"]
+[ext_resource type="Resource" path="res://data/parts/fuel/gas_tank.tres" id="17_qyyc0"]
+[ext_resource type="Resource" path="res://data/parts/propulsion/propulsion_small_rocket.tres" id="18_ge18y"]
+[ext_resource type="Resource" path="res://data/parts/propulsion/propulsion_propeller.tres" id="19_4eegl"]
+[ext_resource type="Resource" path="res://data/parts/propulsion/propulsion_balloon.tres" id="20_ea5ef"]
+[ext_resource type="Script" path="res://scripts/construction/ContainerDefinition.gd" id="21_r3ria"]
+[ext_resource type="Resource" path="res://data/parts/seats/seat_toilet.tres" id="22_avsk8"]
+[ext_resource type="Resource" path="res://data/parts/seats/seat_kart.tres" id="23_7f6oc"]
+[ext_resource type="Resource" path="res://data/parts/seats/seat_sofa.tres" id="24_sy7wd"]
+[ext_resource type="Resource" path="res://data/parts/seats/seat_office_chair.tres" id="25_wup8m"]
+[ext_resource type="Resource" path="res://data/parts/steering/steering_banana.tres" id="26_42fkq"]
+[ext_resource type="Resource" path="res://data/parts/steering/steering_car_wheel.tres" id="27_fknuv"]
+[ext_resource type="Resource" path="res://data/parts/steering/steering_joystick.tres" id="28_r0v8v"]
+[ext_resource type="Resource" path="res://data/parts/steering/steering_bicycle_handlebar.tres" id="29_h8ila"]
+[ext_resource type="Resource" path="res://data/parts/suspension/suspension_rope.tres" id="30_dvkuu"]
+[ext_resource type="Resource" path="res://data/parts/wheels/wheel_medium.tres" id="31_piaou"]
+[ext_resource type="Resource" path="res://data/parts/wheels/wheel_small.tres" id="32_tbayv"]
+[ext_resource type="Resource" path="res://data/parts/wheels/wheel_big.tres" id="33_t5lot"]
 
 [resource]
-script = ExtResource("19_0b0md")
+script = ExtResource("21_r3ria")
 id = "container_054"
-total_score = 24.75
-base = Array[ExtResource("1_obvij")]([ExtResource("3_awhva"), ExtResource("4_f5qph"), ExtResource("5_7crby"), ExtResource("6_fg87b")])
-wheels = Array[ExtResource("1_obvij")]([ExtResource("26_r3ria"), ExtResource("27_avsk8"), ExtResource("28_7f6oc")])
-steering = Array[ExtResource("1_obvij")]([ExtResource("23_ge18y"), ExtResource("24_4eegl"), ExtResource("25_ea5ef")])
-seats = Array[ExtResource("1_obvij")]([ExtResource("20_76xau"), ExtResource("21_yequ6"), ExtResource("22_qyyc0")])
-engines = Array[ExtResource("1_obvij")]([ExtResource("12_hvxhy"), ExtResource("13_4y628"), ExtResource("14_0jeli")])
-propulsion = Array[ExtResource("1_obvij")]([ExtResource("15_ikpyo"), ExtResource("16_uqqx8"), ExtResource("17_6sc3v"), ExtResource("18_rvgxw")])
-brakes = Array[ExtResource("1_obvij")]([ExtResource("9_8dcnh"), ExtResource("10_4kfml"), ExtResource("11_smw88")])
-bodies = Array[ExtResource("1_obvij")]([ExtResource("7_57k0o"), ExtResource("8_nbyse")])
-accessories = Array[ExtResource("1_obvij")]([ExtResource("2_vn2ak")])
+total_score = 26.15
+base = Array[ExtResource("1_fg87b")]([ExtResource("2_57k0o"), ExtResource("3_nbyse"), ExtResource("4_8dcnh"), ExtResource("5_4kfml")])
+wheels = Array[ExtResource("1_fg87b")]([ExtResource("31_piaou"), ExtResource("32_tbayv"), ExtResource("33_t5lot")])
+steering = Array[ExtResource("1_fg87b")]([ExtResource("26_42fkq"), ExtResource("27_fknuv"), ExtResource("28_r0v8v"), ExtResource("29_h8ila")])
+seats = Array[ExtResource("1_fg87b")]([ExtResource("22_avsk8"), ExtResource("23_7f6oc"), ExtResource("24_sy7wd"), ExtResource("25_wup8m")])
+engines = Array[ExtResource("1_fg87b")]([ExtResource("12_6sc3v"), ExtResource("13_rvgxw"), ExtResource("14_0b0md"), ExtResource("15_76xau"), ExtResource("16_yequ6")])
+propulsion = Array[ExtResource("1_fg87b")]([ExtResource("18_ge18y"), ExtResource("19_4eegl"), ExtResource("20_ea5ef")])
+brakes = Array[ExtResource("1_fg87b")]([ExtResource("8_4y628"), ExtResource("9_0jeli"), ExtResource("10_ikpyo"), ExtResource("11_uqqx8")])
+fuel = Array[ExtResource("1_fg87b")]([ExtResource("17_qyyc0")])
+bodies = Array[ExtResource("1_fg87b")]([ExtResource("6_smw88"), ExtResource("7_hvxhy")])
+suspension = Array[ExtResource("1_fg87b")]([ExtResource("30_dvkuu")])

@@ -12,3 +12,7 @@ flavor_text = "Spins fast. Grips less."
 power_value = 1.5
 visual_scene = ExtResource("2")
 max_ride_height_boost = 0.0
+mass = 8.0
+wheel_accel_0_100_seconds = 4.0
+wheel_top_speed_kmh = 90.0
+grip = 0.8

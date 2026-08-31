@@ -9,3 +9,7 @@ display_name = "Small Rocket"
 category = "propulsion"
 flavor_text = "Fast. Steering optional apparently."
 power_value = 4.0
+mass = 18.0
+boost_force = 60.0
+boost_duration = 1.0
+fuel_consumption = 3.0

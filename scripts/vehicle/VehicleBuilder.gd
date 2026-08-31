@@ -31,6 +31,39 @@ const WHEEL_ROLE_TO_EXPORT := {
 	"REAR_RIGHT": "rear_right_wheel",
 }
 
+## Handling tuning: gevp's own defaults (center_of_gravity_height_offset=-0.2,
+## stability_yaw_strength=6.0, stability_yaw_ground_multiplier=2.0) are tuned
+## for a real car that's NOT supposed to fishtail or tip over — CoG well
+## below the wheel centerline, and a strong yaw auto-correction actively
+## fighting any slide back straight. That's the opposite of what CLAUDE.md
+## wants ("debe... derrapar... volcar"), so these override gevp's defaults:
+## a CoG at/slightly above wheel level makes hard weight transfer (rapid
+## left-right-left-right) genuinely able to tip the car, and a weaker yaw
+## correction — especially the ground-specific multiplier, since 2.0x was
+## actively working AGAINST a fishtail recovering into a spin — lets the
+## rear end actually step out under quick direction reversals instead of
+## snapping straight back. Tune these here, not per-part: this is chassis
+## FEEL, not something any single placed part should own.
+const CENTER_OF_GRAVITY_HEIGHT_OFFSET := 0.45
+const STABILITY_YAW_STRENGTH := 0.50
+const STABILITY_YAW_GROUND_MULTIPLIER := 1.0
+
+## Tire grip for the lateral drift/fishtail feel. gevp's own
+## lateral_grip_assist (an extra grip boost based on slip angle, meant to
+## keep a real car from sliding indefinitely) actively fights a slide once
+## it starts — dropped to 0 so a slide, once it happens, actually carries
+## instead of snapping back. rear_grip_multiplier (see GameVehicle) gives the
+## rear wheels less grip than the front — a real oversteer setup, so quick
+## left-right-left-right actually steps the rear out (fishtail) instead of
+## all 4 wheels sliding evenly (a flat, neutral slide reads as "loose", not
+## "drifting").
+const LATERAL_GRIP_ASSIST_ROAD := 0.0
+const REAR_GRIP_MULTIPLIER := 0.50
+
+## Loaded once and reused for every vehicle — see AccelerationCurve,
+## data/tuning/acceleration_by_weight.tres for the actual tunable numbers.
+const ACCELERATION_CURVE := preload("res://data/tuning/acceleration_by_weight.tres")
+
 ## selections: category String -> {"part": PartDefinition, "position": Vector3
 ## (local to the base, from the Garage's free placement), "rotation_y":
 ## float}, except "base" (bare PartDefinition, it has no position/rotation of
@@ -41,6 +74,26 @@ const WHEEL_ROLE_TO_EXPORT := {
 static func build(selections: Dictionary) -> Node3D:
 	var base_part: PartDefinition = selections.get("base")
 	var base_instance: Node3D = base_part.visual_scene.instantiate()
+
+	## Total vehicle weight — every placed part's mass, base and wheels
+	## included (see VehiclePerformanceController: heavier really is slower
+	## off the line, not just flavor text).
+	var total_mass := base_part.mass
+	var wheel_data: Dictionary = selections.get("wheels", {})
+	var wheel_parts: Array[PartDefinition] = []
+	for role in wheel_data:
+		var wheel_entry: Dictionary = wheel_data[role]
+		var wheel_part: PartDefinition = wheel_entry.get("part")
+		if wheel_part != null:
+			total_mass += wheel_part.mass
+			wheel_parts.append(wheel_part)
+	for category in selections:
+		if category == "base" or category == "wheels" or category == "ride_height_offset":
+			continue
+		var mass_entry: Dictionary = selections[category]
+		var mass_part: PartDefinition = mass_entry.get("part")
+		if mass_part != null:
+			total_mass += mass_part.mass
 	## Matches Garage.gd's _place_base: shift the base's own VISUAL children
 	## up by base_ride_height, not base_instance itself — base_instance has
 	## to stay at the vehicle's true origin, since wheels (siblings of
@@ -51,9 +104,19 @@ static func build(selections: Dictionary) -> Node3D:
 	for child in base_instance.get_children():
 		child.position.y += base_part.base_ride_height
 
-	var vehicle := Vehicle.new()
+	var vehicle: Vehicle = GameVehicle.new()
 	vehicle.name = "Vehicle"
 	vehicle.torque_curve = _build_torque_curve()
+	## Real total_mass, not gevp's 1500kg arcade default — this alone already
+	## makes lighter builds noticeably nimbler and heavier ones noticeably
+	## more sluggish through gevp's own F=ma, on top of VehiclePerformanceController's
+	## calibrated push below.
+	vehicle.vehicle_mass = total_mass
+	vehicle.center_of_gravity_height_offset = CENTER_OF_GRAVITY_HEIGHT_OFFSET
+	vehicle.stability_yaw_strength = STABILITY_YAW_STRENGTH
+	vehicle.stability_yaw_ground_multiplier = STABILITY_YAW_GROUND_MULTIPLIER
+	vehicle.lateral_grip_assist["Road"] = LATERAL_GRIP_ASSIST_ROAD
+	(vehicle as GameVehicle).rear_grip_multiplier = REAR_GRIP_MULTIPLIER
 	vehicle.add_child(base_instance)
 
 	var collision := CollisionShape3D.new()
@@ -104,7 +167,41 @@ static func build(selections: Dictionary) -> Node3D:
 	landing_bounce.setup(vehicle, damage)
 	vehicle.add_child(landing_bounce)
 
-	var wheel_data: Dictionary = selections.get("wheels", {})
+	## Fuel tank capacity + the placed engine's burn rate feed the vehicle-wide
+	## gauge (see VehicleFuelSystem, DebugHUD's fuel bar). Both parts are
+	## mandatory (PartCategories.MANDATORY), so selections should always have
+	## them by the time FINISH is reachable — the null fallbacks here are just
+	## defensive, not an expected path.
+	var fuel_part: PartDefinition = (selections.get("fuel", {}) as Dictionary).get("part")
+	var engine_part: PartDefinition = (selections.get("engines", {}) as Dictionary).get("part")
+	var fuel_system := VehicleFuelSystem.new()
+	fuel_system.name = "FuelSystem"
+	fuel_system.setup(
+		fuel_part.fuel_capacity if fuel_part != null else 100.0,
+		engine_part.fuel_consumption if engine_part != null else 0.0
+	)
+	vehicle.add_child(fuel_system)
+	(vehicle as GameVehicle).fuel_system = fuel_system
+
+	## Boost (X) uses whatever propulsion part got placed — see
+	## VehiclePropulsionController, PartDefinition.boost_force/boost_duration.
+	var propulsion_part: PartDefinition = (selections.get("propulsion", {}) as Dictionary).get("part")
+	if propulsion_part != null:
+		var propulsion := VehiclePropulsionController.new()
+		propulsion.name = "PropulsionController"
+		propulsion.setup(vehicle, fuel_system, propulsion_part)
+		vehicle.add_child(propulsion)
+
+	## Top speed falls out of the mounted parts (wheels/engine/body), never
+	## set directly — see VehiclePerformanceFormulas. Body is a secondary,
+	## optional category, so body_part may be null.
+	var body_part: PartDefinition = (selections.get("bodies", {}) as Dictionary).get("part")
+	var top_speed_kmh := VehiclePerformanceFormulas.compute_top_speed_kmh(wheel_parts, engine_part, body_part)
+	var performance := VehiclePerformanceController.new()
+	performance.name = "PerformanceController"
+	performance.setup(vehicle, fuel_system, total_mass, ACCELERATION_CURVE, top_speed_kmh, engine_part)
+	vehicle.add_child(performance)
+
 	for role in WHEEL_ROLE_TO_EXPORT:
 		var entry: Dictionary = wheel_data.get(role, {})
 		var wheel_part: PartDefinition = entry.get("part")

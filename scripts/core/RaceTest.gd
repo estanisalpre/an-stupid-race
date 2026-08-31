@@ -4,7 +4,6 @@ extends Node3D
 ## TestTrack at its SpawnPoint, drivable with the same controls as
 ## Main.gd's Phase-1 prototype.
 
-const TEST_TRACK_SCENE := "res://scenes/world/TestTrack.tscn"
 const VEHICLE_CAMERA_SCENE := "res://scenes/vehicle/VehicleCamera.tscn"
 const DEBUG_HUD_SCENE := "res://scenes/ui/DebugHUD.tscn"
 
@@ -22,31 +21,68 @@ const LANDING_STABILIZE_FRAMES := 30
 ## own @onready vars resolve target_path/vehicle_path at _ready() time.
 const VEHICLE_NODE_PATH := NodePath("../VehicleController/Vehicle")
 
+var _spawn_transform: Transform3D
+var _vehicle_controller: Node3D
+var _camera: Camera3D
+var _hud: CanvasLayer
+
 func _ready() -> void:
 	get_node("/root/MusicManager").play_race()
 
-	var track: Node3D = load(TEST_TRACK_SCENE).instantiate()
+	var track: Node3D = load(get_node("/root/MatchState").track_scene_path).instantiate()
 	add_child(track)
 
 	var spawn_point: Marker3D = track.get_node("SpawnPoint")
+	_spawn_transform = spawn_point.global_transform
 
+	_spawn_vehicle()
+
+func _physics_process(_delta: float) -> void:
+	if Input.is_action_just_pressed("Reset"):
+		_reset_vehicle()
+
+## Full reset, not just "back on the road": repaired parts, full tank, no
+## leftover debris — going off-track or wrecking the build shouldn't force
+## closing and reopening the game. Rebuilding from scratch (instead of
+## trying to surgically un-detach/repair individual parts) is the simplest
+## way to actually get every part back to its original visual and health,
+## since a detached part's node is already gone from the vehicle by the time
+## it's debris (see VehicleDamageController._detach) — there's nothing left
+## to reattach in place.
+func _reset_vehicle() -> void:
+	remove_child(_vehicle_controller)
+	_vehicle_controller.queue_free()
+	remove_child(_camera)
+	_camera.queue_free()
+	remove_child(_hud)
+	_hud.queue_free()
+	for debris in get_tree().get_nodes_in_group(VehicleDamageController.DEBRIS_GROUP):
+		debris.queue_free()
+
+	_spawn_vehicle()
+
+## Builds the vehicle (from the same MatchState.chosen_parts every time —
+## Reset intentionally rebuilds the SAME build, not a new draft) plus its
+## camera and HUD, and drops it at the spawn point. Shared by _ready() and
+## _reset_vehicle() so both take the exact same path.
+func _spawn_vehicle() -> void:
 	var chosen_parts: Dictionary = get_node("/root/MatchState").chosen_parts
-	var vehicle_controller := VehicleBuilder.build(chosen_parts)
-	vehicle_controller.name = "VehicleController"
-	add_child(vehicle_controller)
-	vehicle_controller.vehicle_node.global_transform = spawn_point.global_transform
-	_stabilize_landing(vehicle_controller.vehicle_node)
+	_vehicle_controller = VehicleBuilder.build(chosen_parts)
+	_vehicle_controller.name = "VehicleController"
+	add_child(_vehicle_controller)
+	_vehicle_controller.vehicle_node.global_transform = _spawn_transform
+	_stabilize_landing(_vehicle_controller.vehicle_node)
 
-	var camera: Camera3D = load(VEHICLE_CAMERA_SCENE).instantiate()
-	camera.target_path = VEHICLE_NODE_PATH
-	add_child(camera)
-	camera.current = true
+	_camera = load(VEHICLE_CAMERA_SCENE).instantiate()
+	_camera.target_path = VEHICLE_NODE_PATH
+	add_child(_camera)
+	_camera.current = true
 
-	var hud: CanvasLayer = load(DEBUG_HUD_SCENE).instantiate()
-	hud.vehicle_path = VEHICLE_NODE_PATH
-	add_child(hud)
+	_hud = load(DEBUG_HUD_SCENE).instantiate()
+	_hud.vehicle_path = VEHICLE_NODE_PATH
+	add_child(_hud)
 
-## Runs in the background (not awaited by _ready) so camera/HUD setup isn't
+## Runs in the background (not awaited by callers) so camera/HUD setup isn't
 ## delayed by it. See LANDING_STABILIZE_FRAMES.
 func _stabilize_landing(vehicle: RigidBody3D) -> void:
 	for i in range(LANDING_STABILIZE_FRAMES):

@@ -9,3 +9,5 @@ display_name = "Toilet"
 category = "seats"
 flavor_text = "You know what? We're not asking questions."
 power_value = 1.0
+mass = 12.0
+durability = 10.0

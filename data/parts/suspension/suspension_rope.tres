@@ -9,3 +9,5 @@ display_name = "Rope"
 category = "suspension"
 flavor_text = "Technically possible. Technically terrible."
 power_value = 0.5
+mass = 1.0
+suspension_stiffness = 0.2

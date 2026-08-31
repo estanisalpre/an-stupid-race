@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AccelerationCurve" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/AccelerationCurve.gd" id="1_curve"]
+[ext_resource type="Script" path="res://scripts/construction/AccelerationBracket.gd" id="2_bracket"]
+
+[sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("2_bracket")
+max_mass_kg = 100.0
+time_0_100_seconds = 5.0
+
+[sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("2_bracket")
+max_mass_kg = 500.0
+time_0_100_seconds = 8.0
+
+[sub_resource type="Resource" id="Resource_3"]
+script = ExtResource("2_bracket")
+max_mass_kg = 1000.0
+time_0_100_seconds = 15.0
+
+[sub_resource type="Resource" id="Resource_4"]
+script = ExtResource("2_bracket")
+max_mass_kg = 2000.0
+time_0_100_seconds = 25.0
+
+[resource]
+script = ExtResource("1_curve")
+brackets = Array[Resource]([SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4")])

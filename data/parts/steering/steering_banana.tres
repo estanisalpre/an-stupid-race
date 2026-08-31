@@ -9,3 +9,4 @@ display_name = "Banana Steering"
 category = "steering"
 flavor_text = "Precision: 1 star. Style: 5 stars."
 power_value = 0.5
+mass = 1.0

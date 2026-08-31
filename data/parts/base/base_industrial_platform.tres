@@ -9,3 +9,4 @@ display_name = "Industrial Platform"
 category = "base"
 flavor_text = "Big, heavy, and somehow still legal."
 power_value = 4.0
+mass = 250.0

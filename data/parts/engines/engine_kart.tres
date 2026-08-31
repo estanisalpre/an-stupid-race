@@ -9,3 +9,7 @@ display_name = "Kart Engine"
 category = "engines"
 flavor_text = "Reliable. Boringly so."
 power_value = 2.5
+mass = 45.0
+engine_power = 25.0
+torque = 35.0
+fuel_consumption = 0.8

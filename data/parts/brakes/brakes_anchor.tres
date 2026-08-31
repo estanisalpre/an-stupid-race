@@ -9,3 +9,5 @@ display_name = "Anchor"
 category = "brakes"
 flavor_text = "Stops you. Stops you HARD."
 power_value = 2.0
+mass = 60.0
+brake_force = 9000.0

@@ -9,3 +9,5 @@ display_name = "Another Car"
 category = "bodies"
 flavor_text = "A car, on top of your car."
 power_value = 2.0
+mass = 120.0
+drag = 1.1

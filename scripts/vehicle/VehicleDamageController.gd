@@ -28,6 +28,9 @@ extends Node
 
 signal part_detached(category: String)
 
+## RaceTest.gd's full Reset clears everything tagged with this at once.
+const DEBRIS_GROUP := "debris"
+
 const BREAK_VELOCITY_THRESHOLD := 6.0 ## m/s of sudden delta-v to count as a hit at all
 const BREAK_SEVERITY_DIVISOR := 10.0 ## how much harder than the threshold before a durability-1.0 part is a guaranteed pop
 const RANDOM_KICK_STRENGTH := 3.0
@@ -150,7 +153,9 @@ func _detach(entry: BreakablePart) -> void:
 	debris.add_child(collision)
 
 	## Permanent: stays wherever it comes to rest for the rest of the race,
-	## it's not despawned on a timer anymore.
+	## it's not despawned on a timer anymore — except on a full Reset (see
+	## RaceTest.gd), which clears everything in this group at once.
+	debris.add_to_group(DEBRIS_GROUP)
 	debris_root.add_child(debris)
 
 	part_detached.emit(entry.category)

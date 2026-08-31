@@ -52,9 +52,11 @@ const WHEEL_ROLES: Array[String] = ["FRONT_LEFT", "FRONT_RIGHT", "REAR_LEFT", "R
 ## the rest of PartCategories.MANDATORY, then whatever secondary parts
 ## showed up. Brakes aren't offered as a part: every vehicle brakes by
 ## default (gevp's Vehicle handles braking itself), so there's nothing to
-## drag or attach for that category.
+## drag or attach for that category. Fuel IS offered — every container's
+## pool only ever contains the one gas_tank part, but the player still has
+## to drag it on like anything else for FINISH to unlock (see PartCategories.FUEL).
 const STEP_ORDER: Array[String] = [
-	"base", "wheels", "steering", "seats", "engines", "propulsion",
+	"base", "wheels", "steering", "seats", "engines", "propulsion", "fuel",
 	"bodies", "suspension", "accessories",
 ]
 

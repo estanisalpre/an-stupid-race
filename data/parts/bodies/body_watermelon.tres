@@ -9,3 +9,5 @@ display_name = "Watermelon"
 category = "bodies"
 flavor_text = "Juicy. Not aerodynamic."
 power_value = 0.8
+mass = 15.0
+drag = 1.6

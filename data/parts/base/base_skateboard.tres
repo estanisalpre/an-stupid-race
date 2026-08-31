@@ -9,3 +9,4 @@ display_name = "Skateboard"
 category = "base"
 flavor_text = "Small and fast. Mostly fast."
 power_value = 3.0
+mass = 15.0

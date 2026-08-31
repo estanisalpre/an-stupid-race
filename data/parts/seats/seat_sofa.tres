@@ -9,3 +9,5 @@ display_name = "Sofa"
 category = "seats"
 flavor_text = "Heaviest seat in the catalog. Also the comfiest."
 power_value = 1.5
+mass = 35.0
+durability = 10.0

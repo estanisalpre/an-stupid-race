@@ -9,3 +9,5 @@ display_name = "Cardboard Box"
 category = "bodies"
 flavor_text = "Structural integrity: theoretical."
 power_value = 1.0
+mass = 3.0
+drag = 1.4

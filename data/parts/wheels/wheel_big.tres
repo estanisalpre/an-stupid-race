@@ -12,3 +12,7 @@ flavor_text = "Rolls over anything. Including good judgment."
 power_value = 3.5
 visual_scene = ExtResource("2")
 max_ride_height_boost = 0.06
+mass = 28.0
+wheel_accel_0_100_seconds = 9.0
+wheel_top_speed_kmh = 150.0
+grip = 1.3

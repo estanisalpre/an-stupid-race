@@ -9,3 +9,4 @@ display_name = "Confetti Launcher"
 category = "accessories"
 flavor_text = "Celebrates every outcome equally."
 power_value = 1.0
+mass = 0.0

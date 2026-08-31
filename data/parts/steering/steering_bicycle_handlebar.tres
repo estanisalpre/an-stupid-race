@@ -9,3 +9,4 @@ display_name = "Bicycle Handlebar"
 category = "steering"
 flavor_text = "Twitchy but honest."
 power_value = 2.0
+mass = 3.0

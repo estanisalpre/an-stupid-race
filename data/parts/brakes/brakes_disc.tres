@@ -11,3 +11,5 @@ category = "brakes"
 flavor_text = "You probably want these."
 power_value = 3.0
 visual_scene = ExtResource("2")
+mass = 15.0
+brake_force = 4500.0

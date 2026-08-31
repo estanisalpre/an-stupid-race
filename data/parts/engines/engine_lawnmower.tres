@@ -9,3 +9,7 @@ display_name = "Lawnmower Engine"
 category = "engines"
 flavor_text = "It cuts grass. Now it cuts corners."
 power_value = 1.5
+mass = 20.0
+engine_power = 8.0
+torque = 12.0
+fuel_consumption = 0.3

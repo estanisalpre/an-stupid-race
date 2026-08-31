@@ -88,7 +88,13 @@
 81. Cigar butt by Poly by Google [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/5Q0XzYoSD1X)
 82. Crushed Soda Can by Thermo_DynAmics [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/F9RZE7EnWl)
 83. arduino by Mauricio Martínez González [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/fWRtJe-ZHR6)
-84. 
+84. Water Tank Floor by Quaternius (https://poly.pizza/m/xgsh3kWbAM)
+85. Cargo Depot by Kay Lousberg (https://poly.pizza/m/cRtW9KaGs0)
+86. Water Tower by Alex Safayan [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/9JYqZyTiVkU)
+87. Large Building by Kenney (https://poly.pizza/m/sxXonOmtct)
+88. Skyscraper by Kenney (https://poly.pizza/m/obYD8hWLTZ)
+89. Telephone pole by Poly by Google [CC-BY] (https://creativecommons.org/licenses/by/3.0/) via Poly Pizza (https://poly.pizza/m/5Rh7ulxfxr6)
+90. 
 
 
 # SOUNDS AND MUSIC

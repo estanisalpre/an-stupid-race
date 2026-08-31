@@ -9,3 +9,4 @@ display_name = "Giant Spoiler"
 category = "accessories"
 flavor_text = "Definitely does something. Probably."
 power_value = 1.5
+mass = 0.0

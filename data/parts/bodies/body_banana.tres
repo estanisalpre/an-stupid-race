@@ -9,3 +9,5 @@ display_name = "Banana"
 category = "bodies"
 flavor_text = "It's a banana. We don't know why it works as a body either."
 power_value = 1.0
+mass = 8.0
+drag = 1.3

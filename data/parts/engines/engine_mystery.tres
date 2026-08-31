@@ -9,3 +9,7 @@ display_name = "Mystery Engine"
 category = "engines"
 flavor_text = "No stats shown. Could be incredible. Could explode."
 power_value = 3.0
+mass = 70.0
+engine_power = 60.0
+torque = 80.0
+fuel_consumption = 1.8
