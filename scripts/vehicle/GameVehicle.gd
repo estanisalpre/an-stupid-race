@@ -5,12 +5,14 @@ extends Vehicle
 
 var fuel_system: VehicleFuelSystem = null
 
-## Set by VehicleBuilder before this enters the tree. Scales the rear wheels'
-## grip dictionaries relative to the front — a real oversteer setup (front
-## stays planted, rear steps out under quick direction reversals), which is
-## what actually produces a fishtail instead of an even, neutral 4-wheel
-## slide. 1.0 = no change from gevp's own per-surface grip values.
-var rear_grip_multiplier: float = 1.0
+## Set by VehicleBuilder before this enters the tree. Keyed by wheel node
+## name ("FRONT_LEFT", etc. — see VehicleBuilder._build_wheel), each value
+## already combines that corner's own PartDefinition.grip with the rear
+## axle's oversteer bias (see VehicleBuilder.REAR_GRIP_MULTIPLIER) — this
+## class doesn't care where the number came from, just applies it per wheel.
+## 1.0 (the default for any role not present) = no change from gevp's own
+## per-surface grip values.
+var wheel_grip_multipliers: Dictionary = {}
 
 
 ## no fuel means no engine, full stop — see VehicleFuelSystem. throttle_input
@@ -35,21 +37,24 @@ func _physics_process(delta: float) -> void:
 
 ## gevp's own initialize() (called from Vehicle._ready(), via super._ready()
 ## below) copies THIS node's tire_stiffnesses/coefficient_of_friction dicts
-## by reference onto every wheel — so a per-axle grip difference can't be set
-## any earlier than right after that copy happens, or initialize() would just
-## overwrite it. This is the only point that's guaranteed to run right after.
+## by reference onto every wheel — so a per-wheel grip difference can't be
+## set any earlier than right after that copy happens, or initialize() would
+## just overwrite it. This is the only point that's guaranteed to run right
+## after.
 func _ready() -> void:
 	super._ready()
-	if rear_grip_multiplier != 1.0:
-		_apply_rear_grip_multiplier()
+	if not wheel_grip_multipliers.is_empty():
+		_apply_wheel_grip()
 
 
-func _apply_rear_grip_multiplier() -> void:
-	for wheel in [rear_left_wheel, rear_right_wheel]:
+func _apply_wheel_grip() -> void:
+	for wheel in [front_left_wheel, front_right_wheel, rear_left_wheel, rear_right_wheel]:
 		if wheel == null:
 			continue
-		wheel.tire_stiffnesses = _scaled_dict(tire_stiffnesses, rear_grip_multiplier)
-		wheel.coefficient_of_friction = _scaled_dict(coefficient_of_friction, rear_grip_multiplier)
+		var multiplier: float = wheel_grip_multipliers.get(wheel.name, 1.0)
+		if multiplier != 1.0:
+			wheel.tire_stiffnesses = _scaled_dict(tire_stiffnesses, multiplier)
+			wheel.coefficient_of_friction = _scaled_dict(coefficient_of_friction, multiplier)
 
 
 func _scaled_dict(source: Dictionary, factor: float) -> Dictionary:

@@ -52,13 +52,14 @@ const STABILITY_YAW_GROUND_MULTIPLIER := 1.0
 ## lateral_grip_assist (an extra grip boost based on slip angle, meant to
 ## keep a real car from sliding indefinitely) actively fights a slide once
 ## it starts — dropped to 0 so a slide, once it happens, actually carries
-## instead of snapping back. rear_grip_multiplier (see GameVehicle) gives the
-## rear wheels less grip than the front — a real oversteer setup, so quick
-## left-right-left-right actually steps the rear out (fishtail) instead of
-## all 4 wheels sliding evenly (a flat, neutral slide reads as "loose", not
-## "drifting").
+## instead of snapping back. REAR_GRIP_MULTIPLIER (folded into each rear
+## wheel's own grip multiplier below) gives the rear wheels less grip than
+## the front — a real oversteer setup, so quick left-right-left-right
+## actually steps the rear out (fishtail) instead of all 4 wheels sliding
+## evenly (a flat, neutral slide reads as "loose", not "drifting").
 const LATERAL_GRIP_ASSIST_ROAD := 0.0
 const REAR_GRIP_MULTIPLIER := 0.50
+const REAR_WHEEL_ROLES: Array[String] = ["REAR_LEFT", "REAR_RIGHT"]
 
 ## Loaded once and reused for every vehicle — see AccelerationCurve,
 ## data/tuning/acceleration_by_weight.tres for the actual tunable numbers.
@@ -81,12 +82,20 @@ static func build(selections: Dictionary) -> Node3D:
 	var total_mass := base_part.mass
 	var wheel_data: Dictionary = selections.get("wheels", {})
 	var wheel_parts: Array[PartDefinition] = []
+	## Per-corner grip multiplier fed to GameVehicle: each wheel's own `grip`
+	## stat (small=0.8/medium=1.0/big=1.3 — a big wheel really does hold on
+	## better, not just look tougher) combined with the rear axle's
+	## oversteer bias, so wheel choice actually changes handling, not just
+	## top speed/weight.
+	var wheel_grip_multipliers: Dictionary = {}
 	for role in wheel_data:
 		var wheel_entry: Dictionary = wheel_data[role]
 		var wheel_part: PartDefinition = wheel_entry.get("part")
 		if wheel_part != null:
 			total_mass += wheel_part.mass
 			wheel_parts.append(wheel_part)
+			var axle_bias: float = REAR_GRIP_MULTIPLIER if role in REAR_WHEEL_ROLES else 1.0
+			wheel_grip_multipliers[role] = wheel_part.grip * axle_bias
 	for category in selections:
 		if category == "base" or category == "wheels" or category == "ride_height_offset":
 			continue
@@ -116,7 +125,7 @@ static func build(selections: Dictionary) -> Node3D:
 	vehicle.stability_yaw_strength = STABILITY_YAW_STRENGTH
 	vehicle.stability_yaw_ground_multiplier = STABILITY_YAW_GROUND_MULTIPLIER
 	vehicle.lateral_grip_assist["Road"] = LATERAL_GRIP_ASSIST_ROAD
-	(vehicle as GameVehicle).rear_grip_multiplier = REAR_GRIP_MULTIPLIER
+	(vehicle as GameVehicle).wheel_grip_multipliers = wheel_grip_multipliers
 	vehicle.add_child(base_instance)
 
 	var collision := CollisionShape3D.new()
