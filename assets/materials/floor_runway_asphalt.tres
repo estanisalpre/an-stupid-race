@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://6fo7iasp46h2"]
+
+[ext_resource type="Texture2D" uid="uid://b5q60rdxkh8gj" path="res://assets/tracks/winter_airfield/textures/Concrete034_1K-JPG/Concrete034_1K-JPG_Color.jpg" id="1_4kjte"]
+[ext_resource type="Texture2D" uid="uid://lwna22ew0m8q" path="res://assets/tracks/winter_airfield/textures/Concrete034_1K-JPG/Concrete034_1K-JPG_Roughness.jpg" id="2_o2bsi"]
+
+[resource]
+albedo_texture = ExtResource("1_4kjte")
+roughness = 0.9
+roughness_texture = ExtResource("2_o2bsi")
+uv1_scale = Vector3(20, 1, 20)

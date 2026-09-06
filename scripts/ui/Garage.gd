@@ -16,9 +16,9 @@ extends Control
 ## (needed by VehicleBuilder's physics rig) is inferred from which quadrant
 ## of the base they land in, not from a fixed socket. FINISH lights up once
 ## every mandatory category (all 4 wheel roles included) is filled, and
-## hands the picks off to RaceTest.tscn via MatchState.
+## hands the picks off to DemolitionTest.tscn via MatchState.
 
-const RACE_TEST_SCENE := "res://scenes/race/RaceTest.tscn"
+const BATTLE_SCENE := "res://scenes/race/DemolitionTest.tscn"
 const BLINK_COUNT := 3
 const BLINK_INTERVAL := 0.08
 
@@ -317,7 +317,7 @@ func _finish_build() -> void:
 		selections["wheels"] = wheel_data
 
 	get_node("/root/MatchState").chosen_parts = selections
-	get_tree().change_scene_to_file(RACE_TEST_SCENE)
+	get_tree().change_scene_to_file(BATTLE_SCENE)
 
 ## ---------------------------------------------------------------------
 ## Dragging a brand-new part in from the palette (Godot's Control drag&drop:

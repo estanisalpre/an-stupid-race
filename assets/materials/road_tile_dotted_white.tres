@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://btue1jdkmyue5"]
+
+[ext_resource type="Texture2D" uid="uid://c8aew12u1thnu" path="res://assets/tracks/road_assets/textures/Road1_B_dotted_white.png" id="1_0v0k4"]
+
+[resource]
+albedo_texture = ExtResource("1_0v0k4")
+roughness = 0.9

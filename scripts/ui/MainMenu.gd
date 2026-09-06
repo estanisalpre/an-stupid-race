@@ -62,7 +62,7 @@ func _on_play_pressed() -> void:
 	## Undoes any leftover DEBUG: VEHICLE TEST track override (see
 	## _on_debug_vehicle_pressed) so a real match never lands on the tuning
 	## track by accident.
-	get_node("/root/MatchState").track_scene_path = "res://scenes/world/TestTrack.tscn"
+	get_node("/root/MatchState").track_scene_path = "res://scenes/race/tracks/WarriorArena.tscn"
 	get_tree().change_scene_to_file("res://scenes/main/Loading.tscn")
 
 func _on_options_pressed() -> void:

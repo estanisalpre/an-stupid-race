@@ -1,0 +1,234 @@
+[gd_scene format=3 uid="uid://dhbxug6h0tjku"]
+
+[ext_resource type="Script" uid="uid://dqsnhhraturdk" path="res://scripts/race/KillZone.gd" id="1_ndgid"]
+[ext_resource type="Material" uid="uid://6fo7iasp46h2" path="res://assets/materials/floor_runway_asphalt.tres" id="1_solgd"]
+[ext_resource type="Material" uid="uid://kllvey85e8rq" path="res://assets/materials/spawn_marker_yellow.tres" id="2_hvouk"]
+[ext_resource type="PackedScene" uid="uid://dxoq6ofpgob2m" path="res://assets/tracks/warrior_arena/stadium_seats.glb" id="4_1fg08"]
+[ext_resource type="PackedScene" uid="uid://blnqx60cwv4n5" path="res://assets/tracks/warrior_arena/stadium_light.glb" id="5_1qp45"]
+[ext_resource type="PackedScene" uid="uid://ld5ktjgsau1v" path="res://assets/tracks/warrior_arena/billboard_double.glb" id="6_y5ml6"]
+[ext_resource type="PackedScene" uid="uid://54ye25xc8p0n" path="res://assets/tracks/warrior_arena/billboard_1.glb" id="7_4pcn2"]
+[ext_resource type="Shader" uid="uid://kgjsu8n7pyom" path="res://assets/skies/sky_01/shader/main.gdshader" id="8_4pcn2"]
+[ext_resource type="Texture2D" uid="uid://dy4tvvd6jbv0g" path="res://assets/skies/sky_01/textures/clouds/clouds_01.tres" id="9_fdiws"]
+[ext_resource type="Texture2D" uid="uid://bb5calsl3axsd" path="res://assets/skies/sky_01/textures/clouds/clouds_02.tres" id="10_sbqgo"]
+
+[sub_resource type="CylinderMesh" id="BoxMesh_solgd"]
+top_radius = 45.0
+bottom_radius = 45.0
+height = 1.0
+radial_segments = 6
+
+[sub_resource type="CylinderShape3D" id="BoxShape3D_raeaq"]
+height = 1.0
+radius = 45.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_solgd"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_raeaq"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_875d4"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_ca78j"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_ya1aa"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_ppsjs"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_xr6bf"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_cy54t"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_u5bk5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kh5iw"]
+shader = ExtResource("8_4pcn2")
+shader_parameter/sky_day = Color(0, 0.3, 0.7, 1)
+shader_parameter/horizon_day = Color(0.75, 0.85, 0.85, 1)
+shader_parameter/horizon_sunset = Color(0.9, 0.4, 0.1, 1)
+shader_parameter/sky_sunset = Color(0.15, 0.2, 0.4, 1)
+shader_parameter/horizon_night = Color(0.1, 0.15, 0.2, 1)
+shader_parameter/sky_night = Color(0.05, 0.1, 0.15, 1)
+shader_parameter/day_night_mix = 0.8
+shader_parameter/use_directional_light = true
+shader_parameter/horizon_exponent = 2.0
+shader_parameter/sunset_amount_exponent = 0.7
+shader_parameter/night_amount_exponent = 4.0
+shader_parameter/cloud_tex_01 = ExtResource("9_fdiws")
+shader_parameter/cloud_tex_02 = ExtResource("10_sbqgo")
+shader_parameter/cloud_color = Color(0.8, 0.8, 0.8, 1)
+shader_parameter/cloud_tiling = Vector2(1, 1)
+shader_parameter/wind_speed = Vector2(0.5, 0.5)
+shader_parameter/cloud_density = 0.7
+shader_parameter/cloud_depth = 2.0
+shader_parameter/cloud_shape_exponent = 2.0
+shader_parameter/cloud_occlude_exponent = 1.0
+shader_parameter/sun_scale = 0.05
+shader_parameter/sun_strength = 15.0
+shader_parameter/sun_color = Color(1, 0.9, 0, 1)
+shader_parameter/moon_scale = 0.03
+shader_parameter/moon_strength = 15.0
+shader_parameter/moon_color = Color(0.5, 0.55, 0.7, 1)
+
+[sub_resource type="Sky" id="Sky_kddjp"]
+sky_material = SubResource("ShaderMaterial_kh5iw")
+
+[sub_resource type="Environment" id="Environment_u5bk5"]
+background_mode = 2
+sky = SubResource("Sky_kddjp")
+
+[node name="WarriorArena" type="Node3D" unique_id=1072040411]
+
+[node name="PreviewLight" type="DirectionalLight3D" parent="." unique_id=1020462753]
+transform = Transform3D(0.8660254, 0.3535534, -0.3535534, 0, 0.7071068, 0.7071068, 0.5, -0.61237246, 0.61237246, 1.3955035, 1.5677215, 0)
+
+[node name="Map" type="Node3D" parent="." unique_id=1704516880]
+
+[node name="Floor" type="StaticBody3D" parent="Map" unique_id=2139643653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="FloorMesh" type="MeshInstance3D" parent="Map/Floor" unique_id=1508206170]
+material_override = ExtResource("1_solgd")
+mesh = SubResource("BoxMesh_solgd")
+
+[node name="FloorCollision" type="CollisionShape3D" parent="Map/Floor" unique_id=1039916928]
+shape = SubResource("BoxShape3D_raeaq")
+
+[node name="KillZone" type="Area3D" parent="Map" unique_id=463759462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -20, 0)
+script = ExtResource("1_ndgid")
+
+[node name="SpawnPoints" type="Node3D" parent="Map" unique_id=1145616370]
+
+[node name="SpawnPoint1" type="Node3D" parent="Map/SpawnPoints" unique_id=1086678750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 20)
+
+[node name="Marker" type="MeshInstance3D" parent="Map/SpawnPoints/SpawnPoint1" unique_id=2119277123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15.906418)
+material_override = ExtResource("2_hvouk")
+mesh = SubResource("SphereMesh_solgd")
+
+[node name="SpawnPoint2" type="Node3D" parent="Map/SpawnPoints" unique_id=1851285090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.142, 0.5, 14.142)
+
+[node name="Marker" type="MeshInstance3D" parent="Map/SpawnPoints/SpawnPoint2" unique_id=330481543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.02706, 0, 4.069893)
+material_override = ExtResource("2_hvouk")
+mesh = SubResource("SphereMesh_raeaq")
+
+[node name="SpawnPoint3" type="Node3D" parent="Map/SpawnPoints" unique_id=1514390665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.5, 0)
+
+[node name="Marker" type="MeshInstance3D" parent="Map/SpawnPoints/SpawnPoint3" unique_id=854103025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.795586, 0, 0)
+material_override = ExtResource("2_hvouk")
+mesh = SubResource("SphereMesh_875d4")
+
+[node name="SpawnPoint4" type="Node3D" parent="Map/SpawnPoints" unique_id=790954844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.142, 0.5, -14.142)
+
+[node name="Marker" type="MeshInstance3D" parent="Map/SpawnPoints/SpawnPoint4" unique_id=231184926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.428036, 0, -7.084009)
+material_override = ExtResource("2_hvouk")
+mesh = SubResource("SphereMesh_ca78j")
+
+[node name="SpawnPoint5" type="Node3D" parent="Map/SpawnPoints" unique_id=160728649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -20)
+
+[node name="Marker" type="MeshInstance3D" parent="Map/SpawnPoints/SpawnPoint5" unique_id=763891075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17.101479)
+material_override = ExtResource("2_hvouk")
+mesh = SubResource("SphereMesh_ya1aa")
+
+[node name="SpawnPoint6" type="Node3D" parent="Map/SpawnPoints" unique_id=134375858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.142, 0.5, -14.142)
+
+[node name="Marker" type="MeshInstance3D" parent="Map/SpawnPoints/SpawnPoint6" unique_id=541946164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.933624, 0, -10.611031)
+material_override = ExtResource("2_hvouk")
+mesh = SubResource("SphereMesh_ppsjs")
+
+[node name="SpawnPoint7" type="Node3D" parent="Map/SpawnPoints" unique_id=541272604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.5, 0)
+
+[node name="Marker" type="MeshInstance3D" parent="Map/SpawnPoints/SpawnPoint7" unique_id=188961208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.978355, 0, 0)
+material_override = ExtResource("2_hvouk")
+mesh = SubResource("SphereMesh_xr6bf")
+
+[node name="SpawnPoint8" type="Node3D" parent="Map/SpawnPoints" unique_id=406628345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.142, 0.5, 14.142)
+
+[node name="Marker" type="MeshInstance3D" parent="Map/SpawnPoints/SpawnPoint8" unique_id=7407170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.550524, 0, 7.7532387)
+mesh = SubResource("SphereMesh_cy54t")
+
+[node name="Fences" type="StaticBody3D" parent="." unique_id=1578629615]
+physics_material_override = SubResource("PhysicsMaterial_u5bk5")
+
+[node name="StadiumDecoration" type="Node3D" parent="." unique_id=1131843503]
+
+[node name="stadium_seats" parent="StadiumDecoration" unique_id=372166153 instance=ExtResource("4_1fg08")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -45.673313, 3.0447602, 11.667001)
+
+[node name="stadium_seats2" parent="StadiumDecoration" unique_id=1432262321 instance=ExtResource("4_1fg08")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -45.673313, 3.0447602, -11.562353)
+
+[node name="stadium_seats3" parent="StadiumDecoration" unique_id=549838681 instance=ExtResource("4_1fg08")]
+transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, -32.801373, 3.170113, -33.800407)
+
+[node name="stadium_seats4" parent="StadiumDecoration" unique_id=1009495801 instance=ExtResource("4_1fg08")]
+transform = Transform3D(-0.8660254, 0, -0.50000006, 0, 1, 0, 0.50000006, 0, -0.8660254, -12.791088, 3.170113, -45.2886)
+
+[node name="stadium_seats5" parent="StadiumDecoration" unique_id=1721079120 instance=ExtResource("4_1fg08")]
+transform = Transform3D(-0.8660254, 0, 0.49999997, 0, 1, 0, -0.49999997, 0, -0.8660254, 12.727022, 3.2097812, -45.372757)
+
+[node name="stadium_seats6" parent="StadiumDecoration" unique_id=1614494503 instance=ExtResource("4_1fg08")]
+transform = Transform3D(-0.8660254, 0, 0.49999997, 0, 1, 0, -0.49999997, 0, -0.8660254, 32.807346, 3.2097812, -33.69554)
+
+[node name="stadium_seats7" parent="StadiumDecoration" unique_id=858914693 instance=ExtResource("4_1fg08")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 45.645805, 3.1757412, -11.738675)
+
+[node name="stadium_seats8" parent="StadiumDecoration" unique_id=688343830 instance=ExtResource("4_1fg08")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 45.645805, 3.1757412, 11.582693)
+
+[node name="stadium_seats9" parent="StadiumDecoration" unique_id=526716979 instance=ExtResource("4_1fg08")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 32.923267, 3.20851, 33.62204)
+
+[node name="stadium_seats10" parent="StadiumDecoration" unique_id=2106387786 instance=ExtResource("4_1fg08")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 12.772961, 3.20851, 45.287434)
+
+[node name="stadium_seats12" parent="StadiumDecoration" unique_id=711328057 instance=ExtResource("4_1fg08")]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, -32.917206, 3.0840755, 33.75027)
+
+[node name="stadium_seats13" parent="StadiumDecoration" unique_id=498580240 instance=ExtResource("4_1fg08")]
+transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, -12.766498, 3.0840755, 45.354935)
+
+[node name="stadium_light" parent="StadiumDecoration" unique_id=1366971594 instance=ExtResource("5_1qp45")]
+transform = Transform3D(0.8660253, -0.060934674, 0.49627304, 0, 0.99254614, 0.12186934, -0.49999997, -0.10554195, 0.8595701, 21.451868, 15.571733, 37.59393)
+
+[node name="stadium_light2" parent="StadiumDecoration" unique_id=1810043511 instance=ExtResource("5_1qp45")]
+transform = Transform3D(-0.8660253, 0.06093468, -0.4962731, 0, 0.99254614, 0.12186934, 0.5, 0.10554195, -0.8595701, -20.721462, 15.571733, -36.30057)
+
+[node name="billboard_double" parent="StadiumDecoration" unique_id=1009437412 instance=ExtResource("6_y5ml6")]
+transform = Transform3D(-8.742278e-08, 0, -2, 0, 2, 0, 2, 0, -8.742278e-08, -51.83799, -0.17447376, 0.14454651)
+
+[node name="billboard_1" parent="StadiumDecoration" unique_id=1013612976 instance=ExtResource("7_4pcn2")]
+transform = Transform3D(-8.742278e-07, 0, 20, 0, 20, 0, -20, 0, -8.742278e-07, 54.308914, 15.950722, -1.4642668)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=551423637]
+environment = SubResource("Environment_u5bk5")

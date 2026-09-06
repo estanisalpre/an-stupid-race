@@ -32,7 +32,13 @@ func _ready() -> void:
 	var track: Node3D = load(get_node("/root/MatchState").track_scene_path).instantiate()
 	add_child(track)
 
-	var spawn_point: Marker3D = track.get_node("SpawnPoint")
+	## Tracks with a single fixed grid ("SpawnPoint") keep using it; tracks
+	## built for up to 8 players (a "SpawnPoints" container of loose,
+	## hand-placed spots) fall back to the first one until real multiplayer
+	## grid assignment exists.
+	var spawn_point: Node3D = track.get_node_or_null("SpawnPoint")
+	if not spawn_point:
+		spawn_point = track.get_node("SpawnPoints").get_child(0)
 	_spawn_transform = spawn_point.global_transform
 
 	_spawn_vehicle()

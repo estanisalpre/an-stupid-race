@@ -1,0 +1,578 @@
+# Blender 3.6.23 MTL File: 'Winter_Airfield.blend'
+# www.blender.org
+
+newmtl Barrel01
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Ns C:/Users/Admin/Desktop/Textures/Plastic015B_1K-JPG/Plastic015B_1K-JPG_Roughness.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Plastic015B_1K-JPG/Plastic015B_1K-JPG_NormalGL.jpg
+
+newmtl Barrel02
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Ns C:/Users/Admin/Desktop/Textures/Plastic015B_1K-JPG/Plastic015B_1K-JPG_Roughness.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Plastic015B_1K-JPG/Plastic015B_1K-JPG_NormalGL.jpg
+
+newmtl Barrier01
+Ns 360.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+
+newmtl Barrier02
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Ns C:/Users/Admin/Desktop/Textures/Concrete034_1K-JPG/Concrete034_1K-JPG_Roughness.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Concrete034_1K-JPG/Concrete034_1K-JPG_NormalGL.jpg
+
+newmtl Bird01
+Ns 360.000000
+Ka 0.800000 0.800000 0.800000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+
+newmtl Bird02
+Ns 360.000000
+Ka 0.400000 0.400000 0.400000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+
+newmtl Box01
+Ka 0.400000 0.400000 0.400000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+map_Ns C:/Users/Admin/Desktop/Textures/Cardboard003_1K-PNG/Cardboard003_1K-PNG_Roughness.png
+map_Bump -bm 2.000000 C:/Users/Admin/Desktop/Textures/Cardboard003_1K-PNG/Cardboard003_1K-PNG_NormalGL.png
+
+newmtl Box02
+Ka 0.400000 0.400000 0.400000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+map_Ns C:/Users/Admin/Desktop/Textures/Concrete034_1K-JPG/Concrete034_1K-JPG_Roughness.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Concrete034_1K-JPG/Concrete034_1K-JPG_NormalGL.jpg
+
+newmtl Cone01
+Ka 1.000000 1.000000 1.000000
+Kd 0.601902 0.601902 0.601902
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Ns C:/Users/Admin/Desktop/Textures/Plastic015B_1K-JPG/Plastic015B_1K-JPG_Roughness.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Plastic015B_1K-JPG/Plastic015B_1K-JPG_NormalGL.jpg
+
+newmtl Cone02
+Ns 360.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+
+newmtl Gas_Barrier01
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:/Users/Admin/Desktop/Textures/Snow010A_2K-PNG/Snow010A_2K-PNG_Color.png
+map_Ns C:/Users/Admin/Desktop/Textures/Snow010A_2K-PNG/Snow010A_2K-PNG_Roughness.png
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Snow010A_2K-PNG/Snow010A_2K-PNG_NormalGL.png
+
+newmtl Gas_Station01
+Ns 250.000000
+Ka 0.825688 0.825688 0.825688
+Kd 0.049549 0.049549 0.049549
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+
+newmtl Gas_Station02
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:/Users/Admin/Desktop/Textures/Concrete034_1K-JPG/Concrete034_1K-JPG_Color.jpg
+map_Ns C:/Users/Admin/Desktop/Textures/Concrete034_1K-JPG/Concrete034_1K-JPG_Roughness.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Concrete034_1K-JPG/Concrete034_1K-JPG_NormalGL.jpg
+
+newmtl Gas_Station03
+Ka 0.100000 0.100000 0.100000
+Kd 0.114435 0.114435 0.114435
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+map_Ns C:/Users/Admin/Desktop/Textures/Concrete034_1K-JPG/Concrete034_1K-JPG_Roughness.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Concrete034_1K-JPG/Concrete034_1K-JPG_NormalGL.jpg
+
+newmtl Gas_Station04
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl Gas_Station05
+Ns 250.000000
+Ka 0.500000 0.500000 0.500000
+Kd 0.358839 0.007448 0.007448
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+
+newmtl Gas_Station06
+Ns 250.000000
+Ka 0.500000 0.500000 0.500000
+Kd 0.008762 0.137583 0.007680
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+
+newmtl Gas_Station07
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.073235 0.073235 0.073235
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl Gas_Station08
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:/Users/Admin/Desktop/Textures/Sign/Sign002_1K-JPG/Sign002_1K-JPG_Color.jpg
+map_Ns C:/Users/Admin/Desktop/Textures/Sign/Sign002_1K-JPG/Sign002_1K-JPG_Roughness.jpg
+map_refl C:/Users/Admin/Desktop/Textures/Sign/Sign002_1K-JPG/Sign002_1K-JPG_Metalness.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Sign/Sign002_1K-JPG/Sign002_1K-JPG_NormalGL.jpg
+
+newmtl Gas_Station09
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:/Users/Admin/Desktop/Textures/Sign/Sign009_1K-JPG/Sign009_1K-JPG_Color.jpg
+map_Ns C:/Users/Admin/Desktop/Textures/Sign/Sign009_1K-JPG/Sign009_1K-JPG_Roughness.jpg
+map_refl C:/Users/Admin/Desktop/Textures/Sign/Sign009_1K-JPG/Sign009_1K-JPG_Metalness.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Sign/Sign009_1K-JPG/Sign009_1K-JPG_NormalGL.jpg
+
+newmtl Gas_Station10
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:/Users/Admin/Desktop/Textures/Sign/pressure.png
+
+newmtl Gas_Station11
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Ns C:/Users/Admin/Desktop/Textures/Concrete034_1K-JPG/Concrete034_1K-JPG_Roughness.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Concrete034_1K-JPG/Concrete034_1K-JPG_NormalGL.jpg
+
+newmtl Hangar01
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 1
+map_Ns C:/Users/Admin/Desktop/Textures/Metal055B_1K-JPG/Metal055B_1K-JPG_Roughness.jpg
+map_refl C:/Users/Admin/Desktop/Textures/Metal055B_1K-JPG/Metal055B_1K-JPG_Metalness.jpg
+map_Bump -bm 3.000000 C:/Users/Admin/Desktop/Textures/Metal055B_1K-JPG/Metal055B_1K-JPG_NormalGL.jpg
+
+newmtl Hangar02
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:/Users/Admin/Desktop/Textures/Snow010A_2K-PNG/Snow010A_2K-PNG_Color.png
+map_Ns C:/Users/Admin/Desktop/Textures/Snow010A_2K-PNG/Snow010A_2K-PNG_Roughness.png
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Snow010A_2K-PNG/Snow010A_2K-PNG_NormalGL.png
+
+newmtl Houses01
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Ns C:/Users/Admin/Desktop/Textures/Wood080_1K-JPG/Wood080_1K-JPG_Roughness.jpg
+map_refl C:/Users/Admin/Desktop/Textures/Wood080_1K-JPG/Wood080_1K-JPG_Metalness.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Wood080_1K-JPG/Wood080_1K-JPG_NormalGL.jpg
+
+newmtl Houses02
+Ns 360.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+
+newmtl Houses03
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 0.100000
+illum 9
+
+newmtl Landscape01
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Ns C:/Users/Admin/Desktop/Textures/Snow010A_2K-PNG/Snow010A_2K-PNG_Roughness.png
+map_Bump -bm 2.000000 C:/Users/Admin/Desktop/Textures/Snow010A_2K-PNG/Snow010A_2K-PNG_NormalGL.png
+
+newmtl Landscape02
+Ka 0.100000 0.100000 0.100000
+Ks 0.050000 0.050000 0.050000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+map_Kd C:/Users/Admin/Desktop/Textures/Ground048_1K-JPG/Ground048_1K-JPG_Color.jpg
+map_Ns C:/Users/Admin/Desktop/Textures/Ground048_1K-JPG/Ground048_1K-JPG_Roughness.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Ground048_1K-JPG/Ground048_1K-JPG_NormalGL.jpg
+
+newmtl Pallet01
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Ns C:/Users/Admin/Desktop/Textures/Planks023B_1K-JPG/Planks023B_1K-JPG_Roughness.jpg
+map_refl C:/Users/Admin/Desktop/Textures/Planks023B_1K-JPG/Planks023B_1K-JPG_Metalness.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Planks023B_1K-JPG/Planks023B_1K-JPG_NormalGL.jpg
+
+newmtl Plane01
+Ns 360.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+
+newmtl Plane02
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.097556 0.097556 0.097556
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 0.700000
+illum 9
+
+newmtl Plane03
+Ka 0.400000 0.400000 0.400000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+map_Ns C:/Users/Admin/Desktop/Textures/Metal052B_1K-JPG/Metal052B_1K-JPG_Roughness.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Metal052B_1K-JPG/Metal052B_1K-JPG_NormalGL.jpg
+
+newmtl Plane04
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:/Users/Admin/Desktop/Textures/Plastic_0022_1k_mfWrU6/plastic_0022_color_1k.jpg
+map_Ns C:/Users/Admin/Desktop/Textures/Plastic_0022_1k_mfWrU6/plastic_0022_roughness_1k.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Plastic_0022_1k_mfWrU6/plastic_0022_normal_1k.jpg
+
+newmtl Plane05
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl Plane06
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Ns C:/Users/Admin/Desktop/Textures/Metal052B_1K-JPG/Metal052B_1K-JPG_Roughness.jpg
+map_refl C:/Users/Admin/Desktop/Textures/Metal052B_1K-JPG/Metal052B_1K-JPG_Metalness.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Metal052B_1K-JPG/Metal052B_1K-JPG_NormalGL.jpg
+
+newmtl Plane07
+Ns 360.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+
+newmtl Plane08
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.000000 0.000000 0.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 0.600000
+illum 9
+
+newmtl Plane09
+Ka 0.400000 0.400000 0.400000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+map_Ns C:/Users/Admin/Desktop/Textures/Metal052B_1K-JPG/Metal052B_1K-JPG_Roughness.jpg
+
+newmtl Reserves01
+Ns 360.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+
+newmtl Reserves02
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:/Users/Admin/Desktop/Textures/Snow010A_2K-PNG/Snow010A_2K-PNG_Color.png
+map_Ns C:/Users/Admin/Desktop/Textures/Snow010A_2K-PNG/Snow010A_2K-PNG_Roughness.png
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Snow010A_2K-PNG/Snow010A_2K-PNG_NormalGL.png
+
+newmtl Road01
+Ns 360.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+
+newmtl Road02
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+map_Kd C:/Users/Admin/Desktop/Textures/Snow010A_2K-PNG/Snow010A_2K-PNG_Color.png
+map_Ns C:/Users/Admin/Desktop/Textures/Snow010A_2K-PNG/Snow010A_2K-PNG_Roughness.png
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Snow010A_2K-PNG/Snow010A_2K-PNG_NormalGL.png
+
+newmtl Road03
+Ns 360.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+
+newmtl Signal_Tower01
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Ns C:/Users/Admin/Desktop/Textures/Pipe002_1K-JPG/Pipe002_1K-JPG_Roughness.jpg
+map_refl C:/Users/Admin/Desktop/Textures/Pipe002_1K-JPG/Pipe002_1K-JPG_Metalness.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Pipe002_1K-JPG/Pipe002_1K-JPG_NormalGL.jpg
+
+newmtl Signal_Tower02
+Ns 360.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+
+newmtl Signal_Tower03
+Ns 360.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.000000
+d 1.000000
+illum 2
+
+newmtl Signal_Tower04
+Ns 810.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.073235 0.073235 0.073235
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 3
+
+newmtl Tree01
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:/Users/Admin/Desktop/Textures/Snow010A_2K-PNG/Snow010A_2K-PNG_Color.png
+map_Ns C:/Users/Admin/Desktop/Textures/Snow010A_2K-PNG/Snow010A_2K-PNG_Roughness.png
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Snow010A_2K-PNG/Snow010A_2K-PNG_NormalGL.png
+
+newmtl Tree02
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.174669 0.174669 0.174669
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl Tree03
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:/Users/Admin/Desktop/Textures/Snow015_2K-PNG/Snow015_2K-PNG_Color.png
+map_Ns C:/Users/Admin/Desktop/Textures/Snow015_2K-PNG/Snow015_2K-PNG_Roughness.png
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Snow015_2K-PNG/Snow015_2K-PNG_NormalGL.png
+
+newmtl Windmill01
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:/Users/Admin/Desktop/Textures/Bark001_1K-JPG/Bark001_1K-JPG_Color.jpg
+map_Ns C:/Users/Admin/Desktop/Textures/Bark001_1K-JPG/Bark001_1K-JPG_Roughness.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Bark001_1K-JPG/Bark001_1K-JPG_NormalGL.jpg
+
+newmtl Windmill02
+Ka 1.000000 1.000000 1.000000
+Kd 0.507068 0.000000 0.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 2
+map_Ns C:/Users/Admin/Desktop/Textures/Fabric019_1K-JPG/Fabric019_1K-JPG_Roughness.jpg
+map_d C:/Users/Admin/Desktop/Textures/Fabric019_1K-JPG/Fabric019_1K-JPG_Opacity.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Fabric019_1K-JPG/Fabric019_1K-JPG_NormalGL.jpg
+
+newmtl Windmill03
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 2
+map_Ns C:/Users/Admin/Desktop/Textures/Fabric019_1K-JPG/Fabric019_1K-JPG_Roughness.jpg
+map_d C:/Users/Admin/Desktop/Textures/Fabric019_1K-JPG/Fabric019_1K-JPG_Opacity.jpg
+map_Bump -bm 1.000000 C:/Users/Admin/Desktop/Textures/Fabric019_1K-JPG/Fabric019_1K-JPG_NormalGL.jpg
