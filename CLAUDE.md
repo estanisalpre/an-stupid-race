@@ -38,44 +38,38 @@ LOBBY → BUILD (5 min) → TEST (1 min) → MODIFY (1 min) → LOCK → RACE �
 - **Race**: pista arcade llena de obstáculos y caos; se espera daño, pérdida de piezas, vuelcos, explosiones.
 - **Resultados**: no solo 1ro/2do/3ro — incluir premios graciosos (Most Stupid Vehicle, Biggest Explosion, Lost a Wheel, Longest Jump, Worst Engineering, Best Banana, etc).
 
-## Sistema de construcción / colocación libre
+## Sistema de construcción — artesanal, "todo pega con todo" (REDISEÑO, ver estado de implementación más abajo)
 
-Vehículo = piezas modulares colocadas libremente sobre el área de la base (chassis), no conectadas a sockets fijos. La base define:
+Cambio de paradigma respecto al sistema viejo (pieza terminada por categoría, footprint de base fijo, una sola pieza activa por categoría): ahora el jugador es un artesano que arma su vehículo desde materiales crudos, más parecido a un juego de construir puentes (tipo Poly Bridge) cruzado con demolition derby — armás tu estructura y la física decide si aguanta correr, frenar y chocar.
 
-- Un **placeholder** (`base_footprint`, tamaño XZ en metros centrado en el origen de la base): el área donde se puede soltar cualquier pieza.
-- Una **altura de apoyo** (`base_surface_height`): la altura Y donde las piezas quedan paradas (excepto las ruedas, que siempre van al nivel del piso, y = 0).
+- **Todo pega con todo.** No hay sockets, no hay footprint de base predefinido, no hay "una pieza por categoría". Cualquier pieza se puede pegar a cualquier otra en cualquier punto de contacto. La categoría de una pieza ya no restringe con qué se puede combinar — es pegamento universal.
+- **Ya no existe una categoría `base` con footprint fijo.** Qué es "la base" del vehículo lo decide el jugador con lo que le tocó: tablas puestas una al lado de la otra, una alfombra, un mueble, lo que sea. El container ya no entrega una pieza base terminada — entrega materiales crudos y arma vos la plataforma.
+- **Las ruedas son un sub-ensamble: rueda + freno.** No vienen con freno integrado — si no le pegás un freno a una rueda, esa rueda nunca frena. Si el freno es demasiado fuerte, frena tan brusco que puede dañar o desarmar piezas cercanas. Frenar fuerte en las 4 ruedas deja de ser gratis: es una decisión de diseño con costo.
+- **El motor sigue siendo una pieza única, ya armada.** No se construye desde sub-partes, llega completo del container. Es la excepción deliberada — no todo tiene que armarse a mano, solo lo que aporta el desafío de ingeniería (plataforma, ruedas+freno, y a futuro asiento/dirección).
+- **La carrocería sigue siendo elección libre según lo que traiga el container** — no hay una lista fija de "bodies" predefinidos, es lo que te tocó y cómo decidiste pegarlo.
+- El desafío central pasa de "elegí buenas piezas" a "armá algo que aguante": el vehículo tiene que poder correr, frenar, chocar, y potencialmente desarmarse en el choque — gana el último que sigue siendo funcional. Una plataforma mal armada, 3 ruedas en vez de 4, un freno mal puesto: todo eso tiene que fallar de forma visible y graciosa, nunca en silencio.
+- **Los containers siguen funcionando igual que antes**: pool ciego, se sortean 8 de ~100, el jugador elige 1 a ciegas con timer. Lo que cambia es el contenido — en vez de una pieza terminada por categoría obligatoria, el container entrega una mezcla de materiales crudos (tablas, ruedas, frenos) y algunas piezas ya armadas (motor).
+- Los tiempos del loop no cambian: **5 minutos de build**, igual que hoy.
+- Las piezas siguen siendo **data-driven** (`PartDefinition` como `Resource`/`.tres`), no hardcodeadas en código de gameplay — esto no cambia con el rediseño, solo cambia qué información necesita guardar cada `PartDefinition` (puntos/reglas de pegado en vez de footprint + categoría exclusiva). Ver [ASSET_PIPELINE.md](ASSET_PIPELINE.md) para el convenio de carpetas (pendiente de actualizar al nuevo modelo).
+- Cada pieza sigue teniendo su línea de **personalidad** (texto con voz propia) — no solo stats. Ver [PARTS_CATALOG.md](PARTS_CATALOG.md).
 
-El jugador arrastra cada pieza y la suelta exactamente donde quiere dentro de ese placeholder — nada se auto-ajusta a una posición predefinida. Mientras arrastra, la pieza (o su fantasma, si viene de la paleta) se previsualiza en **verde** si el lugar es válido o en **rojo** si está fuera del placeholder o pisando otra pieza ya colocada; soltar solo funciona sobre verde. Las piezas ya colocadas se pueden volver a tomar y mover las veces que haga falta.
+### Categorías (dirección tentativa, todavía no cerrada del todo)
 
-Caso especial: las **ruedas**. El rig de físicas (`gevp`) necesita saber cuál es delantera-izquierda/derecha y trasera-izquierda/derecha. Ese rol no viene de un socket fijo — se infiere del cuadrante donde cayó la rueda (signo de X/Z relativo al centro de la base), así que la libertad de "la pongo donde yo quiera" se mantiene incluso para ruedas.
+Con "todo pega con todo" las categorías dejan de ser slots obligatorios de una sola pieza activa, y pasan a ser más una etiqueta de qué es cada material/pieza:
 
-- Las piezas son **data-driven** (Godot `Resource` / `.tres`), no hardcodeadas por pieza en el código de gameplay. Un recurso `PartDefinition` guarda: id, display_name, category, mass, durability, engine_power, torque, grip, drag, icon, placement_radius (radio arcade usado solo para chequear colisión entre piezas colocadas), y para piezas `base`: base_footprint/base_surface_height. También guarda visual_scene y un texto de personalidad/flavor.
-- Agregar una pieza nueva debería ser sobre todo agregar datos + un modelo, no código nuevo. Ver [ASSET_PIPELINE.md](ASSET_PIPELINE.md) para el convenio exacto de carpetas al bajar un asset nuevo.
-- La colisión entre piezas es un chequeo arcade simple (círculo vs. círculo con `placement_radius`), no física real — no hace falta un `CollisionShape3D` por pieza para esto.
-- Cada pieza tiene además una línea de **personalidad** (texto con voz propia, ej. "It's a banana. We don't know why it works as a body either.") — no solo stats. Ver [PARTS_CATALOG.md](PARTS_CATALOG.md).
+- **Se arma a mano desde sub-partes**: plataforma/base (lo que sea que uses de piso), ruedas+freno (por rueda), y a futuro asiento y dirección.
+- **Ya armado, llega completo del container**: motor.
+- **Elección libre según lo que trajo el container**: carrocería.
 
-### Categorías de piezas
+Falta definir con precisión qué sub-partes tiene un asiento o una dirección armados a mano, y qué pasa con propulsión/accesorios/suspensión en este esquema. Eso (y la actualización completa de [PARTS_CATALOG.md](PARTS_CATALOG.md) y [ASSET_PIPELINE.md](ASSET_PIPELINE.md), que hoy todavía describen el modelo viejo de footprint/categoría-única) queda como trabajo pendiente, no resuelto en esta pasada.
 
-**Obligatorias** (si falta una, el vehículo no debería andar — y eso tiene que ser gracioso y notorio):
-`base` (plataforma/chassis) · `wheels` · `steering` · `seats` · `engines` · `propulsion` · `brakes`
+### Piezas del MVP — LISTA VIEJA, a rehacer contra el nuevo modelo
 
-**Secundarias** (cambian comportamiento/look, pero no son bloqueantes):
-`bodies` · `suspension` · `accessories`
+La lista de piezas terminadas por categoría (Basic Floor, Small Kart Chassis, Standard Brakes, etc.) que vivía acá corresponde al sistema viejo de footprint fijo y ya no aplica tal cual — con "todo pega con todo" no hay una pieza "Basic Floor" ni una pieza "Standard Brakes" como bloque cerrado, sino materiales crudos (tablas, rueda, freno) que se combinan libremente. Rehacer esta lista es parte del trabajo pendiente de PARTS_CATALOG.md, no de esta pasada.
 
-El catálogo completo de piezas por categoría (~200 ideas a largo plazo, banco de ideas y guía de naming/tono) vive en [PARTS_CATALOG.md](PARTS_CATALOG.md). Ese documento NO es el scope del MVP — es la visión completa del sistema.
+### Estado de la implementación de este rediseño
 
-### Piezas del MVP (no superar esto hasta que las fases 1-4 estén andando)
-- Base: Basic Floor, Small Kart Chassis, Tubular Chassis
-- Ruedas: Small / Normal / Big
-- Dirección: Kart Wheel, Bicycle Handlebar
-- Asiento: Kart Seat, Office Chair
-- Motores: Small / Normal / Big
-- Propulsión: Normal Exhaust, Rocket
-- Frenos: Standard Brakes, None
-- Body: Box, Banana, Chair
-- Accesorios: Bumper, Spoiler, Rocket, Propeller
-
-Meta para el MVP: 20–30 piezas en total, no cientos. Priorizar cubrir las 7 categorías obligatorias con 2-3 opciones cada una antes de invertir en variedad de piezas secundarias.
+**Esto es la dirección de diseño nueva, todavía NO implementada.** El código actual (`scripts/ui/Garage.gd`, `scripts/construction/VehicleBuilder.gd`, `PartDefinition` con categorías obligatorias + footprint de base) sigue siendo el sistema viejo descripto arriba como reemplazado. No asumir que ya está hecho solo porque quedó documentado acá — cuando se implemente, actualizar tanto esta sección como "Estado actual real" más abajo.
 
 ### Pool de piezas por partida (diseño futuro, no MVP)
 
@@ -88,6 +82,7 @@ Arcade, no realista. El vehículo debe acelerar, frenar, girar, derrapar, saltar
 - Motor grande: +potencia +aceleración +velocidad, −estabilidad, +peso
 - Rueda chica: +aceleración, −velocidad máxima, −estabilidad
 - Rueda gigante: +paso sobre obstáculos +estabilidad, −aceleración, +peso
+- Freno fuerte pegado a una rueda: +frenada, −estabilidad de esa rueda, riesgo de dañar/desarmar piezas pegadas cerca por la frenada brusca. Rueda sin freno pegado: nunca frena.
 
 La destrucción (ruedas que salen volando, piezas que se desprenden, vuelcos, explosiones) debe ser visualmente divertida, no físicamente precisa.
 
@@ -155,7 +150,7 @@ Esto corresponde a trabajo temprano en curso de la **Fase 1 — Vehicle Prototyp
 ## Roadmap / fases
 
 1. **Vehicle prototype** — vehículo manejable, ruedas, motor, cámara, pista de prueba básica con rampas/colisiones. Objetivo: comprobar que la física de manejo es divertida.
-2. **Build system** — taller, inventario de piezas, drag & drop, sockets, auto-attach, quitar/reemplazar piezas, preview.
+2. **Build system** — taller, inventario de piezas, drag & drop, pegado universal ("todo pega con todo", ver sección de construcción arriba), quitar/reemplazar piezas, preview.
 3. **Physics/damage** — masa, estabilidad, daño, piezas y ruedas desprendibles/destructibles, vuelcos.
 4. **Game loop** — Build 5:00 → Test 1:00 → Modify 1:00 → Race → Resultados, todo conectado end to end.
 5. **Multiplayer** — host/client, lobby, sync de jugadores y vehículos, sync de fases de partida, sync de carrera, resultados.
@@ -170,7 +165,7 @@ No saltar a una fase posterior antes de que la actual esté demostrablemente fun
 - Evitar: scripts gigantes que hacen de todo, singletons innecesarios, dependencias circulares, lógica duplicada, valores mágicos, hardcodear piezas específicas en el código de gameplay (las piezas deben seguir siendo data-driven).
 - Usar señales de Godot cuando tenga sentido.
 - Las herramientas de debug (detrás de un flag de debug) deberían soportar: mostrar sockets, mostrar colisiones/centro de masa, mostrar velocidad/stats, resetear vehículo, agregar piezas rápido, saltar fases de partida, cambiar timers.
-- Mantener tests mínimos pero presentes para: creación de vehículo, colocación de piezas, compatibilidad de sockets, eliminación de piezas, cálculo de stats, daño, desprendimiento de ruedas, transición de fases de partida, sync de multiplayer.
+- Mantener tests mínimos pero presentes para: creación de vehículo, colocación de piezas, reglas de pegado pieza-a-pieza ("todo pega con todo"), eliminación de piezas, cálculo de stats, daño, desprendimiento de ruedas/frenos, transición de fases de partida, sync de multiplayer.
 
 ## Cómo espero que trabajemos
 
